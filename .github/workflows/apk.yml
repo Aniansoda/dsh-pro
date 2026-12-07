@@ -71,14 +71,37 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install the Android NDK
+      # runtime/build-runtime.sh drives npm; Node 24 is the version the repo pins.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # The bundled Linux runtime (Ubuntu base + Node + the patched DSH tree) is
+      # not committed: runtime/out/ holds binaries and a rootfs. It is built here,
+      # for this one ABI, before the APK; the download cache keeps repeats short.
+      - name: Cache the runtime downloads
+        uses: actions/cache@v4
+        with:
+          path: runtime/.cache
+          key: runtime-cache-${{ runner.os }}-${{ hashFiles('runtime/locks/**', 'runtime/patches/**', 'runtime/build-runtime.sh') }}
+          restore-keys: runtime-cache-${{ runner.os }}-
+
+      - name: Build the bundled runtime (arm64-v8a)
         run: |
           set -euo pipefail
-          ndk=$(grep -oE 'ndkVersion *= *"[0-9.]+"' app/android/app/build.gradle.kts | head -n1 | grep -oE '[0-9.]+' || true)
-          if [ -n "${ndk:-}" ]; then
-            echo "NDK $ndk"
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
-          fi
+          command -v gpgv >/dev/null || sudo apt-get update && sudo apt-get install -y gpgv
+          bash runtime/build-runtime.sh arm64-v8a
+
+      # libtawcroot.so is compiled against the exact NDK runtime/tawcroot/source.json
+      # pins; Flutter's Gradle build fetches its own copy for the app itself.
+      - name: Install the pinned Android NDK
+        run: |
+          set -euo pipefail
+          ndk=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
+          echo "NDK $ndk"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV
 
       - name: Flutter dependencies
         working-directory: app

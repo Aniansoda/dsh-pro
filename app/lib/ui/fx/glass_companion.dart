@@ -119,7 +119,7 @@ class _CompanionPainter extends CustomPainter {
   /// Where the 6s cycle is, 0..1.
   double t = 0.28;
 
-  static const _tailHue = 0xFF3E74D6;
+  static const _tailHue = Color(0xFF3E74D6);
 
   @override
   void paint(Canvas canvas, Size size) {

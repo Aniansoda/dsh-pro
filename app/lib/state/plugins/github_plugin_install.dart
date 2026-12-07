@@ -275,8 +275,8 @@ void _gunzip(String source, String target) {
 /// A plugin's directory is the one holding a `package.json` with `dsh.bundle`.
 /// GitHub's tarball puts everything under `<repo>-<ref>/`, hence the extra
 /// segment. A `subPath` (from `/tree/ref/sub/dir`) narrows the search and wins.
-String? _findPluginRoot(String tarPath, String subPath) {
-  final wanted = subPath == null ? null : subPath.replaceAll(RegExp(r'/+$'), '');
+String? _findPluginRoot(String tarPath, String? subPath) {
+  final wanted = subPath?.replaceAll(RegExp(r'/+$'), '');
   final candidates = <String, int>{}; // root → depth
   final input = InputFileStream(tarPath);
   try {
