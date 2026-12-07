@@ -138,7 +138,9 @@ jobs:
             found=$(find app/build/app/outputs/flutter-apk -name '*.apk' | head -n1)
           fi
           test -n "$found"
-          out="dsh-pro-${{ steps.version.outputs.name }}-arm64.apk"
+          # `apkAssetName()` in app/lib/update/release.dart is what the in-app
+          # updater looks for in a release: dsh-go-<version>-<flavor>.apk.
+          out="dsh-go-${{ steps.version.outputs.name }}-arm64.apk"
           cp "$found" "$out"
           sha256sum "$out" > "$out.sha256"
           echo "path=$out" >> "$GITHUB_OUTPUT"
