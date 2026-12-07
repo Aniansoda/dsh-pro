@@ -1039,7 +1039,7 @@
   "androidShellPaired": "ADB 已配对",
   "androidShellConnected": "ADB 已连接",
   "androidShellAuthorize": "申请 Shizuku 授权",
-  "androidShellAuthorizeHint": "先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。",
+  "androidShellAuthorizeHint": "先安装并启动 Shizuku，再点此授权 dsh-pro；打开或刷新本页不会自动弹窗。",
   "androidShellStatus": "执行状态",
   "androidShellUid": "实际 UID",
   "androidShellUidUnknown": "尚未报告",
@@ -3396,7 +3396,7 @@
   "companionMemoryEmpty": "还没有记下什么",
   "companionMemoryEmptyHint": "聊过的事她会慢慢记住；想让她特别记牢的，直接写在这里就行。",
   "companionMemoryUnsupported": "这台主机还不能保存她的记忆",
-  "companionMemoryUnsupportedHint": "DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。",
+  "companionMemoryUnsupportedHint": "DSH Remote 中继暂不支持，或这台主机的 dsh-pro 桥接太旧。",
   "companionMemoryLoadFailed": "没读到",
   "companionMemoryRetry": "重试",
   "companionMemoryConflict": "刚才另一处改过了，已经刷新",
@@ -7402,7 +7402,7 @@
   "engineCapYes": "可以",
   "engineCapNone": "不可用",
   "marketInstallRefused": "这个引擎不能安装市场插件",
-  "localEnvChooseUseTitle": "想怎么用 dsh-Go？",
+  "localEnvChooseUseTitle": "想怎么用 dsh-pro？",
   "localEnvTavernTitle": "和角色聊天",
   "localEnvTavernDetail": "接回 DeepSeek 的对话也在这里 · 不用安装",
   "marketDisclaimerTitle": "插件市场风险提示与免责声明",
@@ -12274,7 +12274,7 @@
   "searchKwPersonalization": "个性化,偏好,风格,习惯",
   "searchKwInterface": "原生,网页,网页模式,网页版,通用设置",
   "searchKwPrivacy": "隐私,数据,日志,分享,统计",
-  "searchKwAbout": "关于,版本,更新,许可,dsh-go",
+  "searchKwAbout": "关于,版本,更新,许可,dsh-pro",
   "searchKwPhoneConfirmEntry": "确认方式,手机操控,免确认",
   "searchKwWebCodingView": "代码视图,工作视图,网页版",
   "searchKwWebCollapse": "工作步骤,收起,折叠,网页版",
@@ -13259,7 +13259,7 @@
   "speechCallVisualMono": "细线",
   "speechCallVisualGlass": "光球",
   "speechInsecure": "服务地址非 HTTPS，为防泄露不会发送 Key。",
-  "starPromptTitle": "{hours, plural, =0{本鱼已经在 DSH Pro 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Pro 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Pro 里陪你 {hours} 个小时啦⁠~}}",
+  "starPromptTitle": "{hours, plural, =0{你好，我是阿念⁠~} =1{已经陪你一个小时啦⁠~} other{已经陪你 {hours} 个小时啦⁠~}}",
   "@starPromptTitle": {
     "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
     "placeholders": {
@@ -13268,38 +13268,38 @@
       }
     }
   },
-  "starPromptBody": "这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！",
+  "starPromptBody": "这里是 dsh-pro，DeepSeek Harness 的手机版。完全免费、开源、无广告。如果它让你顺了一点，去仓库点颗 Star，就是对我最大的支持。",
   "starPromptPlea": "拜托你啦~ 这真的很重要！！",
-  "starPromptBody2": "看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Pro，本鱼也会更有干劲！",
+  "starPromptBody2": "用着还行吧？一颗 Star 不花你几秒，却能让更多人找到 dsh-pro。",
   "@starPromptBody2": {
     "description": "The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody."
   },
-  "starPromptPlea2": "就差你这一颗星星啦~",
-  "starPromptBody3": "DSH Pro 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！",
+  "starPromptPlea2": "就差你这一颗星啦~",
+  "starPromptBody3": "dsh-pro 不收费、也不塞广告，全靠 Star 让更多人看见。如果它帮到了你，就点一颗吧。",
   "@starPromptBody3": {
     "description": "The third ask (5 hours)."
   },
-  "starPromptPlea3": "本鱼眼巴巴地等着呢~",
-  "starPromptBody4": "这么久了，本鱼一直都在。如果 DSH Pro 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。",
+  "starPromptPlea3": "我在屏幕这头等着呢~",
+  "starPromptBody4": "要是 dsh-pro 已经成了你每天都会打开的 App，那颗星就是最好的回礼。",
   "@starPromptBody4": {
     "description": "The fourth ask (10 hours)."
   },
-  "starPromptPlea4": "求求你啦，就点一下下~",
-  "starPromptBody5": "这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！",
+  "starPromptPlea4": "就点一下下~",
+  "starPromptBody5": "最后一次问你啦。点不点都陪着你，愿意的话，让仓库亮一颗星吧。",
   "@starPromptBody5": {
     "description": "The fifth and last ask (20 hours): it says so."
   },
   "starPromptPlea5": "最后一次，拜托啦！",
   "starPromptStar": "去 GitHub 点 Star",
   "starPromptDone": "已经点过啦",
-  "starPromptLater": "下次再说",
-  "starSettingsTitle": "给 DSH Pro 点个 star",
-  "starMonthTitle": "DSH Pro 满月啦⁠~",
+  "starPromptLater": "稍后再说",
+  "starSettingsTitle": "给 dsh-pro 点个 Star",
+  "starMonthTitle": "dsh-pro 上路啦⁠~",
   "@starMonthTitle": {
     "description": "The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it."
   },
-  "starMonthBody": "公测一个月，DSH Pro 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？",
-  "starMonthPlea": "已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！",
+  "starMonthBody": "dsh-pro 从 DSH Pro 分支出来，重做了界面与交互，一路免费开源。Star 越多，越多人能发现它——今天点一颗支持一下？",
+  "starMonthPlea": "点亮一颗星，就是这条分支继续游下去的力气⁠~",
   "hubStartPage": "起始页",
   "hubChatSuggestions": "聊天建议",
   "hubChatSuggestionsHint": "显示起始页的聊天建议",

@@ -1,8 +1,7 @@
-// The star prompt (docs/design/star-prompt.md): after half an hour with the
-// app in front, the whale girl asks for a star on GitHub, in a dialog, when
-// the person is idle in the chat; 「下次再说」 asks again at 2, 5, 10 and 20
-// hours of use, each time in other words (the last says it is the last), and
-// that is all. Apart from those, the public beta's first month is marked once
+// The star prompt (docs/design/star-prompt.md): dsh-pro asks on the first
+// session — as soon as the person is idle in the chat — for a star on its own
+// repository; 「稍后再说」 asks again at 2, 5, 10 and 20 hours of use, each time
+// in other words (the last says it is the last), and that is all. Apart from those, the public beta's first month is marked once
 // for everyone, starred or not ([StarPromptRules.monthUntil]).
 //
 // Off unless the build says `--dart-define=DSH_STAR_PROMPT=true`: off, nothing
@@ -27,8 +26,9 @@ import 'phone_state.dart' show phoneChannelProvider;
 import 'sessions_state.dart' show currentSessionProvider;
 import 'voice_state.dart';
 
-/// The release switch: `--dart-define=DSH_STAR_PROMPT=true` on the public build.
-const starPromptEnabled = bool.fromEnvironment('DSH_STAR_PROMPT');
+/// dsh-pro asks for a star from the first session on, so the switch defaults to
+/// on; a build that must not ask passes `--dart-define=DSH_STAR_PROMPT=false`.
+const starPromptEnabled = bool.fromEnvironment('DSH_STAR_PROMPT', defaultValue: true);
 
 /// The switch as the app reads it (tests turn it on).
 final starPromptGateProvider = Provider<bool>((ref) => starPromptEnabled);
@@ -42,7 +42,9 @@ abstract final class StarPromptRules {
   /// The time in front at which each ask comes (after 「下次再说」 or back for
   /// the ones before it); each has its own words, the last says it is the last.
   static const asks = [
-    Duration(minutes: 30),
+    // dsh-pro: the first ask is the welcome — it comes as soon as the person is
+    // idle in the chat after opening the app, not half an hour later.
+    Duration.zero,
     Duration(hours: 2),
     Duration(hours: 5),
     Duration(hours: 10),

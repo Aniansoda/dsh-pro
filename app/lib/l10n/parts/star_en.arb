@@ -1,5 +1,5 @@
 {
-  "starPromptTitle": "{hours, plural, =0{I’ve kept you company in DSH Pro for half an hour now~} =1{I’ve kept you company in DSH Pro for an hour now~} other{I’ve kept you company in DSH Pro for {hours} hours now~}}",
+  "starPromptTitle": "{hours, plural, =0{Hi, I’m Anian~} =1{I’ve kept you company for an hour now~} other{I’ve kept you company for {hours} hours now~}}",
   "@starPromptTitle": {
     "placeholders": {
       "hours": {
@@ -7,21 +7,21 @@
       }
     }
   },
-  "starPromptBody": "DSH Pro is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!",
+  "starPromptBody": "This is dsh-pro, the phone build of DeepSeek Harness. Free, open source, no ads. If it made your day a little smoother, a Star on the repository is the best thanks.",
   "starPromptPlea": "Pretty please~ It really matters!!",
-  "starPromptBody2": "Looks like you like it here! A Star takes a few seconds, helps more people find DSH Pro, and keeps this little whale going!",
+  "starPromptBody2": "Getting on alright? A Star takes seconds and helps more people find dsh-pro.",
   "starPromptPlea2": "Just one star from you~",
-  "starPromptBody3": "DSH Pro is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this little whale a star?",
+  "starPromptBody3": "dsh-pro is free with no ads — Stars are how more people see it. If it helped, would you tap one?",
   "starPromptPlea3": "Waiting here with hopeful eyes~",
-  "starPromptBody4": "I’ve been here all along. If DSH Pro is something you open every day now, a Star is the best thank-you its author could get.",
+  "starPromptBody4": "If dsh-pro is something you open every day now, a Star is the best thank-you it could get.",
   "starPromptPlea4": "Pretty please, just one tap~",
-  "starPromptBody5": "This is the last time I’ll ask. Star or not, I’ll keep you company all the same. But if you’d like, a Star would make this little whale very happy!",
+  "starPromptBody5": "Last time I’ll ask. Star or not, I’ll keep you company. If you’d like, light a star on the repo.",
   "starPromptPlea5": "Last time, pretty please!",
   "starPromptStar": "Star it on GitHub",
   "starPromptDone": "Already starred",
-  "starPromptLater": "Maybe later",
-  "starSettingsTitle": "Star DSH Pro on GitHub",
-  "starMonthTitle": "DSH Pro is one month old⁠~",
-  "starMonthBody": "In its first month of public beta, DSH Pro shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?",
-  "starMonthPlea": "Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!"
+  "starPromptLater": "Later",
+  "starSettingsTitle": "Star dsh-pro",
+  "starMonthTitle": "dsh-pro is on its way~",
+  "starMonthBody": "dsh-pro branched off DSH Pro with a rebuilt interface, and stays free and open. More Stars mean more people find it — tap one today?",
+  "starMonthPlea": "One lit star is what keeps this branch swimming~"
 }

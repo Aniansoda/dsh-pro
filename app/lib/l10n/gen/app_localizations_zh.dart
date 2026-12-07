@@ -1805,7 +1805,7 @@ class L10nZh extends L10n {
   String get androidShellAuthorize => '申请 Shizuku 授权';
 
   @override
-  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。';
+  String get androidShellAuthorizeHint => '先安装并启动 Shizuku，再点此授权 dsh-pro；打开或刷新本页不会自动弹窗。';
 
   @override
   String get androidShellStatus => '执行状态';
@@ -5604,7 +5604,7 @@ class L10nZh extends L10n {
   String get companionMemoryUnsupported => '这台主机还不能保存她的记忆';
 
   @override
-  String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。';
+  String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dsh-pro 桥接太旧。';
 
   @override
   String get companionMemoryLoadFailed => '没读到';
@@ -12652,7 +12652,7 @@ class L10nZh extends L10n {
   String get marketInstallRefused => '这个引擎不能安装市场插件';
 
   @override
-  String get localEnvChooseUseTitle => '想怎么用 dsh-Go？';
+  String get localEnvChooseUseTitle => '想怎么用 dsh-pro？';
 
   @override
   String get localEnvTavernTitle => '和角色聊天';
@@ -20614,7 +20614,7 @@ class L10nZh extends L10n {
   String get searchKwPrivacy => '隐私,数据,日志,分享,统计';
 
   @override
-  String get searchKwAbout => '关于,版本,更新,许可,dsh-go';
+  String get searchKwAbout => '关于,版本,更新,许可,dsh-pro';
 
   @override
   String get searchKwPhoneConfirmEntry => '确认方式,手机操控,免确认';
@@ -22221,31 +22221,31 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get starPromptBody => '这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！';
+  String get starPromptBody => '这里是 dsh-pro，DeepSeek Harness 的手机版。完全免费、开源、无广告。如果它让你顺了一点，去仓库点颗 Star，就是对我最大的支持。';
 
   @override
   String get starPromptPlea => '拜托你啦~ 这真的很重要！！';
 
   @override
-  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Pro，本鱼也会更有干劲！';
+  String get starPromptBody2 => '用着还行吧？一颗 Star 不花你几秒，却能让更多人找到 dsh-pro。';
 
   @override
-  String get starPromptPlea2 => '就差你这一颗星星啦~';
+  String get starPromptPlea2 => '就差你这一颗星啦~';
 
   @override
-  String get starPromptBody3 => 'DSH Pro 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！';
+  String get starPromptBody3 => 'dsh-pro 不收费、也不塞广告，全靠 Star 让更多人看见。如果它帮到了你，就点一颗吧。';
 
   @override
-  String get starPromptPlea3 => '本鱼眼巴巴地等着呢~';
+  String get starPromptPlea3 => '我在屏幕这头等着呢~';
 
   @override
-  String get starPromptBody4 => '这么久了，本鱼一直都在。如果 DSH Pro 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
+  String get starPromptBody4 => '要是 dsh-pro 已经成了你每天都会打开的 App，那颗星就是最好的回礼。';
 
   @override
-  String get starPromptPlea4 => '求求你啦，就点一下下~';
+  String get starPromptPlea4 => '就点一下下~';
 
   @override
-  String get starPromptBody5 => '这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！';
+  String get starPromptBody5 => '最后一次问你啦。点不点都陪着你，愿意的话，让仓库亮一颗星吧。';
 
   @override
   String get starPromptPlea5 => '最后一次，拜托啦！';
@@ -22257,19 +22257,19 @@ class L10nZh extends L10n {
   String get starPromptDone => '已经点过啦';
 
   @override
-  String get starPromptLater => '下次再说';
+  String get starPromptLater => '稍后再说';
 
   @override
-  String get starSettingsTitle => '给 DSH Pro 点个 star';
+  String get starSettingsTitle => '给 dsh-pro 点个 Star';
 
   @override
-  String get starMonthTitle => 'DSH Pro 满月啦⁠~';
+  String get starMonthTitle => 'dsh-pro 上路啦⁠~';
 
   @override
-  String get starMonthBody => '公测一个月，DSH Pro 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？';
+  String get starMonthBody => 'dsh-pro 从 DSH Pro 分支出来，重做了界面与交互，一路免费开源。Star 越多，越多人能发现它——今天点一颗支持一下？';
 
   @override
-  String get starMonthPlea => '已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！';
+  String get starMonthPlea => '点亮一颗星，就是这条分支继续游下去的力气⁠~';
 
   @override
   String get hubStartPage => '起始页';

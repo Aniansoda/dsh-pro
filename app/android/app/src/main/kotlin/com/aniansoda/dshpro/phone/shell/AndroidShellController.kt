@@ -12,8 +12,10 @@ class AndroidShellController(context: Context, private val onChanged: () -> Unit
     private val preferences = this.context.getSharedPreferences("android-shell-v1", Context.MODE_PRIVATE)
     private val guard = Any()
     private var enabled = preferences.getBoolean("enabled", false)
-    private var backend = preferences.getString("backend", "adb")
-        .takeIf { it == "adb" || it == "shizuku" || it == "root" } ?: "adb"
+    // Root first, wireless debugging second: 提权 wants the strongest channel the
+    // device can give, and a phone without root still works through 自连 ADB.
+    private var backend = preferences.getString("backend", "root")
+        .takeIf { it == "adb" || it == "shizuku" || it == "root" } ?: "root"
     private var generation = 0L
     private var setupBusy = false
     private var active: Lease? = null
@@ -34,7 +36,7 @@ class AndroidShellController(context: Context, private val onChanged: () -> Unit
         val shizukuStatus = shizuku.status()
         val adbStatus = adb.status()
         val rootStatus = root.status()
-        val link = readyLink?.takeIf { it.backend == config.second && it.alive() && when (config.second) {
+        val link = readyLink?.takeIf { it.backend in chainOf(config.second) && it.alive() && when (it.backend) {
             "shizuku" -> shizukuStatus["granted"] == true
             "root" -> it.uid == 0
             else -> true
@@ -46,8 +48,10 @@ class AndroidShellController(context: Context, private val onChanged: () -> Unit
             config.second == "shizuku" && shizukuStatus["running"] != true -> "shizukuStopped"
             config.second == "shizuku" && shizukuStatus["granted"] != true -> "permissionRequired"
             config.second == "adb" && adbStatus["paired"] != true -> "adbNotPaired"
-            config.second == "root" && rootStatus["available"] != true -> "rootMissing"
-            config.second == "root" && rootStatus["granted"] != true -> "rootDenied"
+            // No root manager and no paired ADB: name the thing that is missing first.
+            config.second == "root" && rootStatus["available"] != true && adbStatus["paired"] != true -> "rootMissing"
+            config.second == "root" && rootStatus["available"] != true -> "adbNotPaired"
+            config.second == "root" && rootStatus["granted"] != true && adbStatus["paired"] != true -> "rootDenied"
             else -> "notConnected"
         }
         return mapOf(
@@ -176,10 +180,26 @@ class AndroidShellController(context: Context, private val onChanged: () -> Unit
     private fun result(lease: Lease, values: Map<String, Any?>): Map<String, Any?> =
         values + mapOf("backend" to lease.backend, "uid" to lease.link?.uid?.takeIf { it >= 0 })
 
-    private fun connection(backend: String, port: Int?, wanted: () -> Boolean): ShellConnection = when (backend) {
-        "adb" -> adb.connect(port, wanted)
-        "root" -> root.connect(wanted)
-        else -> shizuku.connect(wanted)
+    /**
+     * The backends a selection may actually end up on, in order. Root falls back to
+     * self-ADB: the same uid-2000 channel a phone without root has, so 「默认 Root，没
+     * Root 就无线调试」 is one setting instead of a choice a person has to diagnose.
+     */
+    private fun chainOf(backend: String): List<String> = if (backend == "root") listOf("root", "adb") else listOf(backend)
+
+    private fun connection(backend: String, port: Int?, wanted: () -> Boolean): ShellConnection {
+        var last: ShellConnection? = null
+        for (candidate in chainOf(backend)) {
+            val connected = when (candidate) {
+                "adb" -> adb.connect(port, wanted)
+                "root" -> root.connect(wanted)
+                else -> shizuku.connect(wanted)
+            }
+            if (connected.link != null) return connected
+            last = connected
+            if (!wanted()) return ShellConnection(errorCode = "cancelled")
+        }
+        return last ?: ShellConnection(errorCode = "connectFailed")
     }
 
     fun cancel(ownerId: Long) {
@@ -187,7 +207,7 @@ class AndroidShellController(context: Context, private val onChanged: () -> Unit
             active?.takeIf { it.ownerId == ownerId }?.also { it.cancelled = true }
         } ?: return
         if (lease.link == null) {
-            when (lease.backend) {
+            when (lease.link?.backend ?: lease.backend) {
                 "adb" -> adb.disconnect()
                 "root" -> root.disconnect()
                 else -> shizuku.disconnect()

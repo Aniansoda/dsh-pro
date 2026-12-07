@@ -91,9 +91,9 @@ class AppearanceController extends Notifier<AppearanceSettings> {
         source: source,
         presetId: AppAccent.preset(prefs.getString(_presetKey)).id,
         customColor: prefs.getInt(_customKey) ?? AppearanceSettings.defaultCustom,
-        // dsh-pro ships wearing 液态玻璃; a stored choice (including "none",
+        // dsh-pro ships wearing iOS 原生; a stored choice (including "none",
         // written as an absent key by selectPreset) still wins after the first pick.
-        themePackId: prefs.getString(_themePackKey) ?? ThemePack.liquidGlass.id,
+        themePackId: prefs.getString(_themePackKey) ?? ThemePack.iosNative.id,
         loaded: true,
       );
     } catch (_) {

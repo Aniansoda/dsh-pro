@@ -310,6 +310,8 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 | `tooling/` | 工具链、Android APK/iOS 开发构建与诊断脚本 |
 | `services/`、`site/`、`infra/` | 配套分享服务、网站和部署材料 |
 
+- **设计语言**：[design-language.md](docs/design/design-language.md) —— 重做版的 iOS 原生基准（token、布局、动效、形象、权限）
+
 ## 参与贡献
 
 问题反馈和改进建议可提交到 [Issues](https://github.com/Aniansoda/dsh-pro/issues)。代码、文档和翻译贡献请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。插件作者可以从[插件教程](docs/plugins/README.md)和 [SDK](sdk/plugin-kit/README.md)开始。

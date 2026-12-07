@@ -1891,7 +1891,7 @@ class L10nEn extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Install and start Shizuku first, then tap here to authorize dsh-Go. Opening or refreshing this page won\'t prompt.';
+      'Install and start Shizuku first, then tap here to authorize dsh-pro. Opening or refreshing this page won\'t prompt.';
 
   @override
   String get androidShellStatus => 'Execution status';
@@ -5958,7 +5958,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionMemoryUnsupportedHint =>
-      'Unavailable over DSH Remote relay, or this host’s dsh-go bridge needs an update.';
+      'Unavailable over DSH Remote relay, or this host’s dsh-pro bridge needs an update.';
 
   @override
   String get companionMemoryLoadFailed => 'Couldn\'t load';
@@ -13354,7 +13354,7 @@ class L10nEn extends L10n {
   String get marketInstallRefused => 'This engine can\'t install market plugins';
 
   @override
-  String get localEnvChooseUseTitle => 'How will you use dsh-Go?';
+  String get localEnvChooseUseTitle => 'How will you use dsh-pro?';
 
   @override
   String get localEnvTavernTitle => 'Chat with characters';
@@ -23427,36 +23427,31 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get starPromptBody =>
-      'DSH Pro is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!';
+  String get starPromptBody => 'This is dsh-pro, the phone build of DeepSeek Harness. Free, open source, no ads. If it made your day a little smoother, a Star on the repository is the best thanks.';
 
   @override
   String get starPromptPlea => 'Pretty please~ It really matters!!';
 
   @override
-  String get starPromptBody2 =>
-      'Looks like you like it here! A Star takes a few seconds, helps more people find DSH Pro, and keeps this little whale going!';
+  String get starPromptBody2 => 'Getting on alright? A Star takes seconds and helps more people find dsh-pro.';
 
   @override
   String get starPromptPlea2 => 'Just one star from you~';
 
   @override
-  String get starPromptBody3 =>
-      'DSH Pro is free, with no ads — Stars are how more people get to see it. If it’s helped you, would you give this little whale a star?';
+  String get starPromptBody3 => 'dsh-pro is free with no ads — Stars are how more people see it. If it helped, would you tap one?';
 
   @override
   String get starPromptPlea3 => 'Waiting here with hopeful eyes~';
 
   @override
-  String get starPromptBody4 =>
-      'I’ve been here all along. If DSH Pro is something you open every day now, a Star is the best thank-you its author could get.';
+  String get starPromptBody4 => 'If dsh-pro is something you open every day now, a Star is the best thank-you it could get.';
 
   @override
   String get starPromptPlea4 => 'Pretty please, just one tap~';
 
   @override
-  String get starPromptBody5 =>
-      'This is the last time I’ll ask. Star or not, I’ll keep you company all the same. But if you’d like, a Star would make this little whale very happy!';
+  String get starPromptBody5 => 'Last time I’ll ask. Star or not, I’ll keep you company. If you’d like, light a star on the repo.';
 
   @override
   String get starPromptPlea5 => 'Last time, pretty please!';
@@ -23468,21 +23463,19 @@ class L10nEn extends L10n {
   String get starPromptDone => 'Already starred';
 
   @override
-  String get starPromptLater => 'Maybe later';
+  String get starPromptLater => 'Later';
 
   @override
-  String get starSettingsTitle => 'Star DSH Pro on GitHub';
+  String get starSettingsTitle => 'Star dsh-pro';
 
   @override
-  String get starMonthTitle => 'DSH Pro is one month old⁠~';
+  String get starMonthTitle => 'dsh-pro is on its way~';
 
   @override
-  String get starMonthBody =>
-      'In its first month of public beta, DSH Pro shipped 20+ releases and loads of new features, and it’s still free and open source. The more Stars, the more people find it — on its one-month birthday, would you give it one?';
+  String get starMonthBody => 'dsh-pro branched off DSH Pro with a rebuilt interface, and stays free and open. More Stars mean more people find it — tap one today?';
 
   @override
-  String get starMonthPlea =>
-      'Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!';
+  String get starMonthPlea => 'One lit star is what keeps this branch swimming~';
 
   @override
   String get hubStartPage => 'Start page';
@@ -29329,7 +29322,7 @@ class L10nEn extends L10n {
 
   @override
   String get usageStatsFooter =>
-      'Covers only dsh-go feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
+      'Covers only dsh-pro feature counts, token usage, and device/version info—no chats, cards, files, or accounts. Does not control Google ML Kit SDK.';
 
   @override
   String get usageNoticeBody => 'No chats or personal info.\nTurn off anytime.';

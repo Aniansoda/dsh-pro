@@ -305,6 +305,8 @@ DSH_BETA_TOKEN_FILE= bash tooling/build-apk.sh --dry-run -f all
 | `tooling/` | Toolchain, Android APK/iOS development build, and diagnostic scripts |
 | `services/`, `site/`, `infra/` | Companion sharing service, website and deployment materials |
 
+- **Design language**: [design-language.md](docs/design/design-language.md) — the iOS-native baseline of the redesign (tokens, layout, motion, characters, permissions)
+
 ## Contribute
 
 Report bugs and suggest improvements in [Issues](https://github.com/Aniansoda/dsh-pro/issues). For code, documentation and translation changes, start with [CONTRIBUTING.en.md](CONTRIBUTING.en.md). Plugin authors can use the [plugin guides](docs/plugins/en/README.md) and [SDK](sdk/plugin-kit/README.en.md).
