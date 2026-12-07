@@ -99,7 +99,12 @@ jobs:
           set -euo pipefail
           ndk=$(python3 -c "import json;print(json.load(open('runtime/tawcroot/source.json'))['ndkVersion'])")
           echo "NDK $ndk"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
+          # `yes` feeding sdkmanager ends with SIGPIPE (EPIPE) once the tool stops
+          # reading — with pipefail that is a failure, so its end is ignored and the
+          # install is verified by looking at the directory instead.
+          mkdir -p "$ANDROID_HOME/ndk"
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null 2>&1 || true
+          test -d "$ANDROID_HOME/ndk/$ndk" || { echo "NDK $ndk did not install"; exit 1; }
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
           echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV
 
