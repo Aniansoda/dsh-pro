@@ -106,7 +106,7 @@ jobs:
           (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null 2>&1 || true
           test -d "$ANDROID_HOME/ndk/$ndk" || { echo "NDK $ndk did not install"; exit 1; }
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
 
       - name: Flutter dependencies
         working-directory: app
