@@ -4,7 +4,7 @@
 
 [逐场景原因与扩大脚本后的三路线重放](plan-roundtrips.md)
 
-本文数字与 47 项验证记录属于下述 a76 固定历史版本，资源按 [36f29cb0 快照](https://github.com/ccch1mneyyy/dsh-Go/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone)读取；最新主线的三路线重新执行结果见[合批脚本说明](plan-roundtrips.md)。
+本文数字与 47 项验证记录属于下述 a76 固定历史版本，资源按 [36f29cb0 快照](https://github.com/Aniansoda/dsh-pro/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone)读取；最新主线的三路线重新执行结果见[合批脚本说明](plan-roundtrips.md)。
 
 这组对照把相同的 25 个任务交给同一生产 `PhoneCore`、`PhoneInterpreter`、等待器与设备夹具，只改变假模型发出请求的方式。一次 `run` 请求可以包含多个动作，模型计数在实际请求生成入口递增。没有预设或改写报告中的 `model_calls`。
 
@@ -31,7 +31,7 @@
 | 等待内事件 | 30 | 30 | +0 |
 | 已送达噪声标记事件 | 1 | 1 | +0 |
 
-虚拟总时长的 −1175 ms 可完全归因于 `−6×200 + 5×5`：少6次假模型思考，增加5次捕获。没有纯等待、人等或动作数的收益，不能据此估算真实模型延迟、费用或真机提速。原始主表见[当前单步](https://github.com/ccch1mneyyy/dsh-Go/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-core-runtime.tsv)与[批量计划](https://github.com/ccch1mneyyy/dsh-Go/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-plan-runtime.tsv)。
+虚拟总时长的 −1175 ms 可完全归因于 `−6×200 + 5×5`：少6次假模型思考，增加5次捕获。没有纯等待、人等或动作数的收益，不能据此估算真实模型延迟、费用或真机提速。原始主表见[当前单步](https://github.com/Aniansoda/dsh-pro/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-core-runtime.tsv)与[批量计划](https://github.com/Aniansoda/dsh-pro/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-plan-runtime.tsv)。
 
 ### 逐场景：单步→批量
 
@@ -78,7 +78,7 @@
 
 | 组 | 固定源码 | 资源文件 |
 |---|---|---|
-| 历史等待对照 | [S08 固定提交 b4870a01](https://github.com/ccch1mneyyy/dsh-Go/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone) | 该提交中的 `benchmark-baseline.tsv`、`benchmark-events-baseline.tsv`、`benchmark-runtime.tsv`、`benchmark-runtime-events.tsv` |
+| 历史等待对照 | [S08 固定提交 b4870a01](https://github.com/Aniansoda/dsh-pro/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone) | 该提交中的 `benchmark-baseline.tsv`、`benchmark-events-baseline.tsv`、`benchmark-runtime.tsv`、`benchmark-runtime-events.tsv` |
 | 当前 Core 单步 | 主线 `a76cbcdc8fe82133811e5fe99ede57ad6edaa1a8`，同一 25 场景；与原 e042 结果逐字相同 | `benchmark-core-baseline.tsv` / `benchmark-core-baseline-events.tsv`，以及 `benchmark-core-runtime.tsv` / `benchmark-core-runtime-events.tsv` |
 | 当前 Core 批量 | 同一 a76cbcdc 主线、同一 runtime 等待策略与驱动 | `benchmark-plan-runtime.tsv` / `benchmark-plan-runtime-events.tsv` |
 
@@ -121,8 +121,8 @@ E = \sum_{r\in R} \mathrm{think}_r + \sum_{a\in A}\mathrm{dispatch}_a + 5C + W +
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.*' \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeWaiterTest' \
+  --tests 'com.aniansoda.dshpro.phone.benchmark.*' \
+  --tests 'com.aniansoda.dshpro.phone.runtime.RuntimeWaiterTest' \
   -x :app:compileFlutterBuildArm64Debug
 cd ../..
 ```

@@ -19,7 +19,7 @@
 library;
 
 /// GitHub repository the releases live in.
-const updateRepo = 'ccch1mneyyy/dsh-go';
+const updateRepo = 'Aniansoda/dsh-pro';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
@@ -36,14 +36,14 @@ Uri githubLatestAsset(String name) => Uri.parse('https://github.com/$updateRepo/
 Uri githubReleaseAsset(String tag, String name) =>
     Uri.parse('https://github.com/$updateRepo/releases/download/$tag/$name');
 
-/// The share host (services/share-worker). It serves the beta channel under
-/// `/beta/`; public files come from [updateDownloadOrigin].
-const updateMirrorOrigin = 'https://go.chimneys.ai';
+/// This fork (Aniansoda/dsh-pro) has no upstream file mirror and no beta
+/// channel: every update is asked of this repository's own GitHub releases.
+/// Empty strings switch both off (see [buildUpdateSources]).
+const updateMirrorOrigin = '';
 
-/// Our public copy of the release files (an R2 bucket): `/update.json`, the
-/// latest public manifest with absolute asset URLs, and
-/// `/download/<version>/<file>` for every file of every release.
-const updateDownloadOrigin = 'https://dl.chimneys.ai';
+/// No copy of the release files is hosted for this fork; releases live on
+/// GitHub only (see [updateMirrorOrigin]).
+const updateDownloadOrigin = '';
 
 /// Standalone preview track (`DSH Run`, package `...dsh_app.run`): serves its
 /// own manifest at `/run/update.json` and files under `/run/<version>/`.

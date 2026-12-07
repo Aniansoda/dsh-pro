@@ -116,7 +116,7 @@
   "pluginsWriteFailed": "没能写入",
   "pluginsHostUnreachable": "没能连上主机",
   "pluginsFileWriteFailed": "没能写入文件",
-  "pluginsProfileTitle": "DSH Go 配置",
+  "pluginsProfileTitle": "DSH Pro 配置",
   "pluginsGistTokenInvalid": "GitHub 令牌无效或没有 Gist 权限",
   "pluginsGistCreateHttpFailed": "没能创建 Gist（HTTP {status}）",
   "@pluginsGistCreateHttpFailed": {
@@ -554,7 +554,7 @@
   "pluginsNotificationsBlocked": "系统已关闭",
   "pluginsTurnedOn": "已开启",
   "pluginsNotifications": "通知",
-  "pluginsNotificationSettingsFailed": "打不开系统设置，请前往「设置 › 应用 › DSH Go › 通知」开启",
+  "pluginsNotificationSettingsFailed": "打不开系统设置，请前往「设置 › 应用 › DSH Pro › 通知」开启",
   "pluginsSystemNotificationsOff": "系统通知已关闭",
   "pluginsBackgroundNoAlerts": "后台运行时收不到任何提醒",
   "pluginsApprovalNotificationsOff": "「等你确认」通知已关闭",
@@ -702,7 +702,7 @@
   "pluginsShareDamaged": "这个分享码不完整或已损坏",
   "pluginsShareFileReadFailed": "没能读取这个文件",
   "pluginsShareOpenFailed": "没能打开这个分享码",
-  "pluginsPluginShareTitle": "DSH Go 插件",
+  "pluginsPluginShareTitle": "DSH Pro 插件",
   "pluginsShareSheetOpenFailed": "没能打开分享",
   "pluginsSavePermissionDenied": "没有存储权限，没能保存",
   "pluginsQrCode": "二维码",
@@ -852,5 +852,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pluginsInstallFromGithub": "从 GitHub 地址安装",
+  "pluginsGithubTitle": "从 GitHub 安装插件",
+  "pluginsGithubHint": "填仓库地址，例如 https://github.com/OWNER/REPO，也可以写到子目录 /tree/main/plugins/foo。App 会下载仓库、找到带 dsh.bundle 的那个插件目录，再交给同一个安装队列。",
+  "pluginsGithubField": "GitHub 地址",
+  "pluginsGithubProgress": "正在下载并整理插件包…",
+  "pluginsGithubDownloading": "下载中",
+  "pluginsGithubPacking": "整理包",
+  "pluginsGithubInvalidUrl": "这个地址读不出 OWNER/REPO，检查一下再试。",
+  "pluginsGithubNotFound": "仓库找不到：可能是私有仓库、地址写错，或者已被删除。",
+  "pluginsGithubNetwork": "下载失败：网络、代理或 GitHub 限流。稍后再试。",
+  "pluginsGithubNoPlugin": "这个仓库里没有插件：没有任何目录的 package.json 带 dsh.bundle。",
+  "pluginsGithubTooLarge": "仓库太大，超过了导入上限。",
+  "pluginsGithubReadFailed": "包解不开，可能不是标准的 tarball。",
+  "pluginsGithubFound": "找到插件 {name} {version}",
+  "pluginsGithubInstallAction": "下载并安装"
 }

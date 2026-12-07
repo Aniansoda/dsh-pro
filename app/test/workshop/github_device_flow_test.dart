@@ -105,9 +105,9 @@ void main() {
     await expectLater(flow.user('gho_test_token_1'), workshopError('workshop_network'));
   });
 
-  test('checks whether ccch1mneyyy/dsh-go is starred (204 with starred_at, 404 unstarred, 401 invalid)', () async {
+  test('checks whether Aniansoda/dsh-pro is starred (204 with starred_at, 404 unstarred, 401 invalid)', () async {
     http.route = (method, url, headers, body) {
-      if (url.path == '/user/starred/ccch1mneyyy/dsh-go') {
+      if (url.path == '/user/starred/Aniansoda/dsh-pro') {
         expect(headers['authorization'], 'Bearer gho_test_token_1');
         expect(headers['accept'], 'application/vnd.github+json');
         return UpdateHttpResponse(status: 204, headers: const {}, body: const Stream.empty());
@@ -117,34 +117,34 @@ void main() {
         return workshopJsonResponse([
           {
             'starred_at': '2026-12-01T08:30:00Z',
-            'repo': {'full_name': 'ccch1mneyyy/DSH-Go'},
+            'repo': {'full_name': 'Aniansoda/dsh-pro'},
           },
         ]);
       }
       throw StateError('unexpected $url');
     };
-    final starred = await flow.checkRepoStarred('gho_test_token_1', 'ccch1mneyyy/dsh-go');
+    final starred = await flow.checkRepoStarred('gho_test_token_1', 'Aniansoda/dsh-pro');
     expect(starred.starred, isTrue);
     expect(starred.starredAtMs, DateTime.utc(2026, 12, 1, 8, 30).millisecondsSinceEpoch);
 
     // 204 still succeeds even if the optional starred_at feed is unavailable.
     http.route = (method, url, headers, body) {
-      if (url.path == '/user/starred/ccch1mneyyy/dsh-go') {
+      if (url.path == '/user/starred/Aniansoda/dsh-pro') {
         return UpdateHttpResponse(status: 204, headers: const {}, body: const Stream.empty());
       }
       return workshopJsonResponse({'message': 'server error'}, status: 502);
     };
-    expect(await flow.checkRepoStarred('gho_test_token_1', 'ccch1mneyyy/dsh-go'), (starred: true, starredAtMs: null));
+    expect(await flow.checkRepoStarred('gho_test_token_1', 'Aniansoda/dsh-pro'), (starred: true, starredAtMs: null));
 
     // 404 means the account has not starred the repository yet.
     http.route = (method, url, headers, body) =>
         UpdateHttpResponse(status: 404, headers: const {}, body: const Stream.empty());
-    expect(await flow.checkRepoStarred('gho_test_token_1', 'ccch1mneyyy/dsh-go'), (starred: false, starredAtMs: null));
+    expect(await flow.checkRepoStarred('gho_test_token_1', 'Aniansoda/dsh-pro'), (starred: false, starredAtMs: null));
 
     // 401 surfaces expired/revoked OAuth credential cleanly.
     http.route = (method, url, headers, body) => workshopJsonResponse({'message': 'Bad credentials'}, status: 401);
     await expectLater(
-      flow.checkRepoStarred('gho_test_token_1', 'ccch1mneyyy/dsh-go'),
+      flow.checkRepoStarred('gho_test_token_1', 'Aniansoda/dsh-pro'),
       workshopError('workshop_account_auth_invalid'),
     );
   });

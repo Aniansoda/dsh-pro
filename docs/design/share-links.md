@@ -67,7 +67,7 @@ App（分享面板「链接」）
 | `POST /api/v1/c?ttl=7d\|30d\|forever` | 体为密文，`Content-Type: application/octet-stream`，≤ 20 MB；缺省 `30d` | `201 {id, deleteToken, expiresAt}`（永久为 `null`） | 400 格式 / 415 类型 / 413 太大 / 429 限速 |
 | `GET /api/v1/c/<id>` | 取回密文 | `200` 密文 | 404 不存在、已删除或已过期 |
 | `DELETE /api/v1/c/<id>` | `Authorization: Bearer <deleteToken>`，或 `X-Admin-Key` | `204` | 401 无凭据 / 403 不对 / 404 |
-| `GET /api/github/stars` | 首页的 Star 数（`src/github.ts`）：Worker 去问 `api.github.com/repos/ccch1mneyyy/dsh-go`，访客不连 GitHub | `200 {stars}`，`max-age=600` | 503 从没拿到过 |
+| `GET /api/github/stars` | 首页的 Star 数（`src/github.ts`）：Worker 去问 `api.github.com/repos/Aniansoda/dsh-pro`，访客不连 GitHub | `200 {stars}`，`max-age=600` | 503 从没拿到过 |
 
 - 校验：魔数 `DSG1`、最小 32 字节、`Content-Type`、大小（先看 `Content-Length`，流式读取时也截断）。
 - `deleteToken`：32 字节随机，只返回一次；R2 里只存它的 SHA-256（`customMetadata.dt`），比较为常量时间。
@@ -278,7 +278,7 @@ CLOUDFLARE_API_TOKEN="$(cat <token 文件>)" npx wrangler secret put ADMIN_KEY <
 |---|---|---|---|
 | 国内 `cn` | `<CN_BASE_URL><版本>/<文件>`（香港对象存储，公共读） | 变量 `CN_BASE_URL` 是 https 地址，且清单 `routes` 含 `cn` | `request.cf.country == "CN"` |
 | 海外 `global` | 密钥模式：签名链接；公开模式：`<DL_BASE_URL>download/<版本>/<文件>`（公开下载桶 `dl.dshtui.com`，字节不经 Worker），清单 `routes` 没有 `dl` 或没配 `DL_BASE_URL` 时是 `/download/<版本>/<文件>` | 总有 | 其他地区 |
-| GitHub `github` | `github.com/ccch1mneyyy/dsh-go/releases/download/v<版本>/<文件>` | 清单 `routes` 含 `github` | — |
+| GitHub `github` | `github.com/Aniansoda/dsh-pro/releases/download/v<版本>/<文件>` | 清单 `routes` 含 `github` | — |
 
 - `routes` 由 `publish-release.sh` 在每条线路下载核对之后写进 `beta/update.json`，所以页面不会给出还没传上去的线路。`?via=` 可指定线路；切换是单选按钮 + CSS，公开页不跑脚本。
 - 公开下载桶 `dshgo-dl`（`DL_BASE_URL`，默认 `https://dl.dshtui.com/`）：`download/<版本>/<文件>` 放每个发版文件（APK、增量补丁、`SHA256SUMS`、这一版的 `update.json`，都是 `immutable`），根目录 `update.json` 是最新正式版的清单（`max-age=300`，给 App）。和放分享链接的 `dshgo-share` 分开，`dshgo-share` 保持私有：公开了的话，拿到对象键的人能绕过 Worker 的过期和额度。`routes` 里的 `dl` 只说明文件也在这个桶，页面上不是单独一条线路。

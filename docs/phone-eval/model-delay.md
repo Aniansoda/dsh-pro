@@ -146,7 +146,7 @@ python3 tooling/phone_task_benchmark/delay_sensitivity.py --suite coarse --plan-
 
 ## 首次粗网格后的 63 点细化
 
-[首次粗网格 CI](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46843840007/job/143332909802) 实际运行了 34 个参数点及 legacy 控制。其 checkout 为 `91c58c77abd534f93cf78f81ee33a19f809b2036`（main `59fe5353` 与 `aaf9e423` 的合并），tree 为 `16fa9cb7d4efdb78c7632ed20eb64eaa4a6118cf`。本批使用现有 `--suite points` 入口，对六个实际变号区间各作 10 等分：
+[首次粗网格 CI](https://github.com/Aniansoda/dsh-pro/actions/runs/46843840007/job/143332909802) 实际运行了 34 个参数点及 legacy 控制。其 checkout 为 `91c58c77abd534f93cf78f81ee33a19f809b2036`（main `59fe5353` 与 `aaf9e423` 的合并），tree 为 `16fa9cb7d4efdb78c7632ed20eb64eaa4a6118cf`。本批使用现有 `--suite points` 入口，对六个实际变号区间各作 10 等分：
 
 | 固定 M（ms） | 相对 run 的实际粗区间 F（ms） | 相对逐步的实际粗区间 F（ms） | 本批 F 步长（ms） | 去重点数 |
 |---:|---:|---:|---:|---:|
@@ -160,7 +160,7 @@ python3 tooling/phone_task_benchmark/delay_sensitivity.py --suite coarse --plan-
 
 本批保留原 25 分钟 job 上限。点数选择参考粗网格实际墙钟，仅为调度估计，不是细化点的性能结果。比较前须核对新 CI 的实际生产源码、夹具、oracle 和 helper 与上述粗网格相同；若版本变化，分开报告。
 
-该批已在 [63 点细化 CI](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46849606691/job/143351369666) 实际执行。checkout 为 `9e6c0ae0049ae27d579a10585635fcc12ddb6ced`（main `59fe5353` 与 `368a79a6` 的合并），tree 为 `9a7e7529f93695da55483b409833d9bf34b551fb`。63 点的固定 24 题三路线均完成，持续 Loading 负控仍失败；没有实测到差值恰为零的点。
+该批已在 [63 点细化 CI](https://github.com/Aniansoda/dsh-pro/actions/runs/46849606691/job/143351369666) 实际执行。checkout 为 `9e6c0ae0049ae27d579a10585635fcc12ddb6ced`（main `59fe5353` 与 `368a79a6` 的合并），tree 为 `9a7e7529f93695da55483b409833d9bf34b551fb`。63 点的固定 24 题三路线均完成，持续 Loading 负控仍失败；没有实测到差值恰为零的点。
 
 ## 整数毫秒候选的补充实跑
 
@@ -197,7 +197,7 @@ python3 tooling/phone_task_benchmark/delay_sensitivity.py --suite coarse --plan-
 保留各自固定来源，不当作本批的执行结果。新增 read-plan 可能失败，四路线完整性与各项比较资格
 分别输出；原三路线仍按原条件报告，不能为新增比较删题或放宽断言。
 
-57 点与 read-plan 已在 [实际 CI run 46859846583](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46859846583/job/143386011407) 完成，
+57 点与 read-plan 已在 [实际 CI run 46859846583](https://github.com/Aniansoda/dsh-pro/actions/runs/46859846583/job/143386011407) 完成，
 对应源头 `c7005a8bf128e7f3baac80f288a79148dc85b30f`、实际 checkout `aa1152a97b68b2eeff93cf3da0185fa3e182c521`。
 固定 24 题中，B/C/D 的 read-plan 总时长分别为 89,745/203,745/317,745 ms，task 分别为
 97,565/207,365/314,960 ms；A 四路线均因 slow-navigation 未完成而不可比较。

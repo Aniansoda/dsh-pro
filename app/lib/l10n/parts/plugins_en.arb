@@ -78,7 +78,7 @@
   "pluginsWriteFailed": "Couldn’t write",
   "pluginsHostUnreachable": "Can’t reach the host",
   "pluginsFileWriteFailed": "Couldn’t write the file",
-  "pluginsProfileTitle": "DSH Go settings",
+  "pluginsProfileTitle": "DSH Pro settings",
   "pluginsGistTokenInvalid": "GitHub token is invalid or lacks Gist permission",
   "pluginsGistCreateHttpFailed": "Couldn’t create Gist (HTTP {status})",
   "pluginsGistCreateFailed": "Couldn’t create Gist",
@@ -248,7 +248,7 @@
   "pluginsNotificationsBlocked": "Blocked by system",
   "pluginsTurnedOn": "On",
   "pluginsNotifications": "Notifications",
-  "pluginsNotificationSettingsFailed": "Couldn’t open system settings. Enable notifications in Settings › Apps › DSH Go › Notifications.",
+  "pluginsNotificationSettingsFailed": "Couldn’t open system settings. Enable notifications in Settings › Apps › DSH Pro › Notifications.",
   "pluginsSystemNotificationsOff": "System notifications are off",
   "pluginsBackgroundNoAlerts": "No alerts while in the background",
   "pluginsApprovalNotificationsOff": "“Needs approval” notifications are off",
@@ -326,7 +326,7 @@
   "pluginsShareDamaged": "This share code is incomplete or damaged",
   "pluginsShareFileReadFailed": "Couldn’t read this file",
   "pluginsShareOpenFailed": "Couldn’t open this share code",
-  "pluginsPluginShareTitle": "DSH Go plugin",
+  "pluginsPluginShareTitle": "DSH Pro plugin",
   "pluginsShareSheetOpenFailed": "Couldn’t open sharing",
   "pluginsSavePermissionDenied": "Couldn’t save without storage permission",
   "pluginsQrCode": "QR code",
@@ -377,5 +377,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pluginsInstallFromGithub": "Install from a GitHub address",
+  "pluginsGithubTitle": "Install a plugin from GitHub",
+  "pluginsGithubHint": "Paste a repository address, e.g. https://github.com/OWNER/REPO, or point at a subdirectory /tree/main/plugins/foo. The app downloads it, finds the one directory with a dsh.bundle, and hands it to the same install queue.",
+  "pluginsGithubField": "GitHub address",
+  "pluginsGithubProgress": "Downloading and packing the plugin…",
+  "pluginsGithubDownloading": "Downloading",
+  "pluginsGithubPacking": "Packing",
+  "pluginsGithubInvalidUrl": "That does not read as OWNER/REPO — check the address and try again.",
+  "pluginsGithubNotFound": "Repository not found: private, mistyped, or deleted.",
+  "pluginsGithubNetwork": "Download failed: network, proxy, or GitHub rate limit. Try again later.",
+  "pluginsGithubNoPlugin": "No plugin in that repository: no package.json there has a dsh.bundle.",
+  "pluginsGithubTooLarge": "That repository is larger than the import limit.",
+  "pluginsGithubReadFailed": "Could not unpack it — probably not a standard tarball.",
+  "pluginsGithubFound": "Found plugin {name} {version}",
+  "pluginsGithubInstallAction": "Download and install"
 }

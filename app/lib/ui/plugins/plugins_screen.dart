@@ -11,6 +11,7 @@ import '../../runtime/runtime_state.dart';
 import '../../share_code/guest_fs.dart';
 import '../../state/android_features.dart';
 import '../../state/hosts_state.dart';
+import '../../state/plugins/github_plugin_install.dart';
 import '../../state/plugins/local_plugin_archive.dart';
 import '../../state/plugins_state.dart';
 import '../common/app_dialog.dart';
@@ -46,6 +47,7 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
   PluginsTab _tab = PluginsTab.installed;
   bool _refreshing = false;
   bool _importing = false;
+  bool _fromGitHub = false;
 
   @override
   void initState() {
@@ -183,6 +185,151 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
     }
   }
 
+  /// 从 GitHub 地址安装: download the repository, pack the one directory that
+  /// declares a `dsh.bundle`, then run the ordinary local-archive install. The
+  /// host never learns where the tarball came from, so there is exactly one
+  /// install path to trust.
+  Future<void> _installFromGitHub(PluginHost host) async {
+    if (_fromGitHub) return;
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final address = await showAppDialog<String>(
+      context: context,
+      builder: (dialog) {
+        final controller = TextEditingController();
+        return AlertDialog(
+          title: Text(l10n.pluginsGithubTitle),
+          scrollable: true,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: controller,
+                autofocus: true,
+                keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.done,
+                decoration: InputDecoration(labelText: l10n.pluginsGithubField, hintText: 'https://github.com/OWNER/REPO'),
+                onSubmitted: (value) => Navigator.pop(dialog, value),
+              ),
+              const SizedBox(height: 12),
+              Text(l10n.pluginsGithubHint, style: Theme.of(dialog).textTheme.bodySmall),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l10n.commonCancel)),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, controller.text),
+              child: Text(l10n.pluginsGithubInstallAction),
+            ),
+          ],
+        );
+      },
+    );
+    if (address == null || address.trim().isEmpty || !mounted) return;
+
+    final parsed = parseGitHubPluginRef(address);
+    if (parsed == null) {
+      messenger?.showBriefNotice(l10n.pluginsGithubInvalidUrl);
+      return;
+    }
+
+    final mux = host.client.mux;
+    final generation = mux.generation;
+    final ready = mux.lastReadyGenerationNumber;
+    final direct = ref.read(localRuntimeProvider).status.directEngineActive;
+    bool currentHost() =>
+        mounted &&
+        identical(host, ref.read(pluginHostProvider)) &&
+        mux.generation == generation &&
+        mux.lastReadyGenerationNumber == ready &&
+        ref.read(localRuntimeProvider).status.directEngineActive == direct;
+
+    setState(() => _fromGitHub = true);
+    Directory? work;
+    LocalPluginArchive? archive;
+    var keep = false;
+    try {
+      final source = await downloadGitHubPlugin(parsed);
+      work = source.parent;
+      if (!mounted) return;
+      final packed = File('${work.path}/package.tgz');
+      final manifest = await packGitHubPlugin(source.path, packed.path, subPath: parsed.subPath);
+      if (!mounted) return;
+      if (!currentHost()) {
+        messenger?.showBriefNotice(l10n.pluginsOperationHostChanged);
+        return;
+      }
+      final guest = await GuestFs.local();
+      if (guest == null) throw const GitHubPluginException(GitHubPluginProblem.readFailed);
+      final staged = await LocalPluginArchive.stage(packed, guest);
+      archive = staged;
+      if (!mounted) return;
+      final confirmed = await showAppDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l10n.pluginsGithubTitle),
+          scrollable: true,
+          content: Text(l10n.pluginsImportLocalConfirm(staged.name, staged.version)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+            FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonInstall)),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      if (!currentHost()) {
+        messenger?.showBriefNotice(l10n.pluginsOperationHostChanged);
+        return;
+      }
+      final spec = staged.specFor(direct: direct);
+      final job = await runPluginInstall(
+        context,
+        PluginInstallRequest(name: staged.name, spec: spec, localArchive: true, title: manifest.name),
+      );
+      keep =
+          job.request.spec == spec &&
+          (job.result?.succeeded == true ||
+              job.result?.bundle != null ||
+              job.failure?.canApproveBuilds == true ||
+              job.failure?.kind == PluginFailureKind.resultUnknown);
+    } on GitHubPluginException catch (error) {
+      if (mounted) {
+        messenger?.showBriefNotice(switch (error.problem) {
+          GitHubPluginProblem.invalidUrl => l10n.pluginsGithubInvalidUrl,
+          GitHubPluginProblem.notFound => l10n.pluginsGithubNotFound,
+          GitHubPluginProblem.network => l10n.pluginsGithubNetwork,
+          GitHubPluginProblem.noPlugin => l10n.pluginsGithubNoPlugin,
+          GitHubPluginProblem.tooLarge => l10n.pluginsGithubTooLarge,
+          GitHubPluginProblem.readFailed => l10n.pluginsGithubReadFailed,
+        });
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        messenger?.showBriefNotice(switch (error) {
+          LocalPluginArchiveProblem.invalid => l10n.pluginsImportLocalInvalid,
+          LocalPluginArchiveProblem.tooLarge => l10n.pluginsImportLocalTooLarge,
+          _ => l10n.pluginsImportLocalReadFailed,
+        });
+      }
+    } finally {
+      try {
+        if (!keep) await archive?.discard();
+      } on FileSystemException {
+        messenger?.showBriefNotice(l10n.pluginsImportLocalReadFailed);
+      } finally {
+        if (work != null) {
+          try {
+            await work.delete(recursive: true);
+          } on FileSystemException {
+            // The OS clears the temp directory.
+          }
+        }
+        if (mounted) setState(() => _fromGitHub = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -237,14 +384,23 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
         if (importHost != null)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  onPressed: _importing ? null : () => unawaited(_importLocal(importHost)),
-                  icon: const Icon(AppIcons.folderOpen, size: 18),
-                  label: Text(_importing ? l10n.pluginsInstalling : l10n.pluginsImportLocal),
-                ),
+              padding: const EdgeInsets.fromLTRB(8, 0, 16, 8),
+              child: Wrap(
+                spacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton.icon(
+                    onPressed: _importing || _fromGitHub ? null : () => unawaited(_importLocal(importHost)),
+                    icon: const Icon(AppIcons.folderOpen, size: 18),
+                    label: Text(_importing ? l10n.pluginsInstalling : l10n.pluginsImportLocal),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('plugins-install-from-github'),
+                    onPressed: _importing || _fromGitHub ? null : () => unawaited(_installFromGitHub(importHost)),
+                    icon: const Icon(AppIcons.download, size: 18),
+                    label: Text(_fromGitHub ? l10n.pluginsGithubProgress : l10n.pluginsInstallFromGithub),
+                  ),
+                ],
               ),
             ),
           ),

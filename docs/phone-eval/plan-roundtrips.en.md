@@ -24,9 +24,9 @@ This pass merges main `c7a1af4e0be7bfa03f55b21ce4b8ee023d1d8e35`; its phone prod
 | Handoffs | 3 | 3 | 3 |
 | Pure OCR boundary calls | 2 | 2 | 2 |
 
-The historical 540d/a76 character totals were `10917 / 9661 / 7358`, preserved in the [fixed 36f29cb0 resources](https://github.com/ccch1mneyyy/dsh-Go/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone). Main [#2461](https://github.com/ccch1mneyyy/dsh-Go/pull/2461) removes eight spaces around each screen header's separators. The earlier c22 rerun produced `10485 / 9277 / 7070`, reductions of `432 / 384 / 288`, preserved in the [fixed f0659847 resources](https://github.com/ccch1mneyyy/dsh-Go/tree/f06598472460f2afce5643418c1f3b55655d004c/app/android/app/src/test/resources/phone).
+The historical 540d/a76 character totals were `10917 / 9661 / 7358`, preserved in the [fixed 36f29cb0 resources](https://github.com/Aniansoda/dsh-pro/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone). Main [#2461](https://github.com/Aniansoda/dsh-pro/pull/2461) removes eight spaces around each screen header's separators. The earlier c22 rerun produced `10485 / 9277 / 7070`, reductions of `432 / 384 / 288`, preserved in the [fixed f0659847 resources](https://github.com/Aniansoda/dsh-pro/tree/f06598472460f2afce5643418c1f3b55655d004c/app/android/app/src/test/resources/phone).
 
-The earlier complete-screen correction produced `10485 / 9355 / 7330`, preserved in the [fixed f2a8dcd0 resources](https://github.com/ccch1mneyyy/dsh-Go/tree/f2a8dcd0a905d12150f44ff8e9e0beae6a08d428/app/android/app/src/test/resources/phone). This pass restores the real background marker and spaced header in two background scenarios, adding 14 characters each and 28 per route. Only the header changes; trees and body rows remain unchanged. Earlier header and complete-screen corrections are not grouping benefits.
+The earlier complete-screen correction produced `10485 / 9355 / 7330`, preserved in the [fixed f2a8dcd0 resources](https://github.com/Aniansoda/dsh-pro/tree/f2a8dcd0a905d12150f44ff8e9e0beae6a08d428/app/android/app/src/test/resources/phone). This pass restores the real background marker and spaced header in two background scenarios, adding 14 characters each and 28 per route. Only the header changes; trees and body rows remain unchanged. Earlier header and complete-screen corrections are not grouping benefits.
 
 The complete wait contract also exposes an error in the old 40-request route: slow-navigation's read/tap plan actually returns TIMEOUT at step 2 with Loading still visible, and the original `receive` rejects it immediately. The old fake driver failed to report the wait outcome and hid this failure. The old 40-request report remains a historical artifact, not evidence of equivalent completion. The corrected script issues screen, tap and screen separately. Tap must still be a non-error response containing Loading; the final read must still show Search results after the original 500 ms think interval. The 2300 ms device transition, dispatch count, assertions and timeout budget are unchanged. Tap is not retried, and timeout is not converted to success.
 
@@ -91,7 +91,7 @@ With the repository's normal Android JVM environment:
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.*' \
+  --tests 'com.aniansoda.dshpro.phone.benchmark.*' \
   -x :app:compileFlutterBuildArm64Debug
 cd ../..
 ```

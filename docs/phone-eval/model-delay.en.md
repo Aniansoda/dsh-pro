@@ -165,7 +165,7 @@ one fixed trajectory.
 
 ## 63-point refinement of the measured coarse grid
 
-The [first coarse-grid CI job](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46843840007/job/143332909802) actually ran 34 parameter points and the legacy control. Its checkout was `91c58c77abd534f93cf78f81ee33a19f809b2036`, merging main `59fe5353` with `aaf9e423`, with tree `16fa9cb7d4efdb78c7632ed20eb64eaa4a6118cf`. This batch uses the existing `--suite points` entry point to divide each of six measured sign-change intervals into ten equal parts:
+The [first coarse-grid CI job](https://github.com/Aniansoda/dsh-pro/actions/runs/46843840007/job/143332909802) actually ran 34 parameter points and the legacy control. Its checkout was `91c58c77abd534f93cf78f81ee33a19f809b2036`, merging main `59fe5353` with `aaf9e423`, with tree `16fa9cb7d4efdb78c7632ed20eb64eaa4a6118cf`. This batch uses the existing `--suite points` entry point to divide each of six measured sign-change intervals into ten equal parts:
 
 | Fixed M (ms) | Measured coarse F interval against run (ms) | Measured coarse F interval against individual calls (ms) | This batch's F step (ms) | Unique points |
 |---:|---:|---:|---:|---:|
@@ -179,7 +179,7 @@ Every point still executes the fixed 24 cases. The two baselines for each M are 
 
 The existing 25-minute job limit remains. Coarse-grid wall time informs scheduling only, not performance results for the refinement points. Before comparison, verify that the new CI's actual production sources, fixtures, oracle, and helpers match the coarse checkout above; report any changed version separately.
 
-The [63-point refinement CI job](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46849606691/job/143351369666) has now executed that batch. Its checkout was `9e6c0ae0049ae27d579a10585635fcc12ddb6ced`, merging main `59fe5353` with `368a79a6`, with tree `9a7e7529f93695da55483b409833d9bf34b551fb`. All three routes completed the fixed 24 goals at all 63 points; the persistent-Loading negative control still failed its goal. No exact zero difference was observed.
+The [63-point refinement CI job](https://github.com/Aniansoda/dsh-pro/actions/runs/46849606691/job/143351369666) has now executed that batch. Its checkout was `9e6c0ae0049ae27d579a10585635fcc12ddb6ced`, merging main `59fe5353` with `368a79a6`, with tree `9a7e7529f93695da55483b409833d9bf34b551fb`. All three routes completed the fixed 24 goals at all 63 points; the persistent-Loading negative control still failed its goal. No exact zero difference was observed.
 
 ## Additional runs around integer-millisecond candidates
 
@@ -223,7 +223,7 @@ and are not presented as executions of this batch. Read-plan may fail: four-rout
 and each comparison's eligibility are separate outputs. The original three routes retain
 their original comparison rule; no cases or assertions are removed to enable the new comparison.
 
-The 57-point batch and read-plan completed in [CI run 46859846583](https://github.com/ccch1mneyyy/dsh-Go/actions/runs/46859846583/job/143386011407),
+The 57-point batch and read-plan completed in [CI run 46859846583](https://github.com/Aniansoda/dsh-pro/actions/runs/46859846583/job/143386011407),
 with source `c7005a8bf128e7f3baac80f288a79148dc85b30f` and actual checkout `aa1152a97b68b2eeff93cf3da0185fa3e182c521`.
 For the fixed 24 cases, B/C/D read-plan totals were 89,745/203,745/317,745 ms, versus task totals
 of 97,565/207,365/314,960 ms. A was ineligible on all four routes because slow-navigation did not finish.

@@ -149,7 +149,7 @@ class _WhaleIslandPosterSheetState extends ConsumerState<WhaleIslandPosterSheet>
     final headline = data.isNumbered
         ? '${l10n.whaleIslandNumberedTitle(data.serialNo!)} (${formatWhaleIslandSerial(data.serialNo!)})'
         : l10n.whaleIslandTitle;
-    return '$headline · ${l10n.whaleIslandPosterSubtitle} · https://github.com/ccch1mneyyy/dsh-go';
+    return '$headline · ${l10n.whaleIslandPosterSubtitle} · https://github.com/Aniansoda/dsh-pro';
   }
 
   void _showSnackBar(String message, {String? actionLabel, VoidCallback? onAction}) {
@@ -854,7 +854,7 @@ class _CollectorPosterCanvas extends StatelessWidget {
                   ),
                   const SizedBox(height: 2.5),
                   Text(
-                    'DSH-Go  ·  github.com/ccch1mneyyy/dsh-go',
+                    'DSH-Pro  ·  github.com/Aniansoda/dsh-pro',
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

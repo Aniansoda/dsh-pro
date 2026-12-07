@@ -48,7 +48,7 @@ Worker 测试覆盖十分钟缓存及剩余有效期、上游失败/坏 JSON/超
 
 ## 2026-10-31 线上目录部署
 
-已创建公开仓库 `ccch1mneyyy/dsh-go-market`，Pages 工作流运行 `41099576267` 成功；公开 index 与 sidecar 返回 HTTP 200。main 已配置严格分支保护并要求 GitHub Actions 的 `market/catalog` 检查，启用 squash / auto-merge。以上更新了前文的本地验证边界；插件安装和真机适配仍不在此验证范围。Worker 接口验收见下。
+已创建公开仓库 `Aniansoda/dsh-pro`，Pages 工作流运行 `41099576267` 成功；公开 index 与 sidecar 返回 HTTP 200。main 已配置严格分支保护并要求 GitHub Actions 的 `market/catalog` 检查，启用 squash / auto-merge。以上更新了前文的本地验证边界；插件安装和真机适配仍不在此验证范围。Worker 接口验收见下。
 
 
 ### Worker 线上验收与运行时修复
@@ -82,7 +82,7 @@ sha512-OCm2F4PwrCaNptn2TLTiZvlcK2RY7vmSNW8Qa3uu8YlUzt49pMSS9VdHQ3sKUUB9VEvST3+bj
 
 ### 媒体目录线上验收
 
-公开市场提交 `4d822e9735e00e39b72b433af26608d5d93c9c82` 已发布到 main，使用既有 owner bypass 推送，没有修改分支保护。GitHub Pages 工作流 [41119356203](https://github.com/ccch1mneyyy/dsh-go-market/actions/runs/41119356203) 的依赖安装、24 项测试、完整在线构建和部署均成功，部署于 2026-10-30 19:57:38 UTC 完成。
+公开市场提交 `4d822e9735e00e39b72b433af26608d5d93c9c82` 已发布到 main，使用既有 owner bypass 推送，没有修改分支保护。GitHub Pages 工作流 [41119356203](https://github.com/Aniansoda/dsh-pro/actions/runs/41119356203) 的依赖安装、24 项测试、完整在线构建和部署均成功，部署于 2026-10-30 19:57:38 UTC 完成。
 
 | 验证时间（UTC） | 对象 | 真实结果 |
 | --- | --- | --- |

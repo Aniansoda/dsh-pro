@@ -1,8 +1,8 @@
-# DSH Go 插件市场
+# DSH Pro 插件市场
 
-这是待拆出到公开仓库 `ccch1mneyyy/dsh-go-market` 的完整目录。安装入口是 DSH Go 的插件市场；本仓库只维护锁定版本的目录与静态检查结果，不托管或执行插件代码。
+这是待拆出到公开仓库 `Aniansoda/dsh-pro` 的完整目录。安装入口是 DSH Pro 的插件市场；本仓库只维护锁定版本的目录与静态检查结果，不托管或执行插件代码。
 
-发布产物：`index.json` 使用 DSH 格式 1，`dsh-go.json` 使用 DSH Go sidecar schema 1，`audit.json` 保留本次结构化扫描证据。Worker 对外提供 `https://go.dshtui.com/market/`，分享页为 `https://go.dshtui.com/p/<encodeURIComponent(包名)>`。
+发布产物：`index.json` 使用 DSH 格式 1，`dsh-go.json` 使用 DSH Pro sidecar schema 1，`audit.json` 保留本次结构化扫描证据。Worker 对外提供 `https://go.dshtui.com/market/`，分享页为 `https://go.dshtui.com/p/<encodeURIComponent(包名)>`。
 
 ## 提交插件
 
@@ -61,7 +61,7 @@ npm run watch                 # 查 dist-tags.latest 并检查新版，输出 re
 
 ## 原生适配声明
 
-复用 DSH Go 已有 `package.json.dshGo` 协议 v1，不引入另一套清单：
+复用 DSH Pro 已有 `package.json.dshGo` 协议 v1，不引入另一套清单：
 
 ```json
 {"dshGo":{"v":1,"minApp":"1.0.3","contributes":{}}}
@@ -71,11 +71,11 @@ npm run watch                 # 查 dist-tags.latest 并检查新版，输出 re
 
 ## 维护与发布准备
 
-公开目录仓库为 [ccch1mneyyy/dsh-go-market](https://github.com/ccch1mneyyy/dsh-go-market)，Pages 地址为 https://ccch1mneyyy.github.io/dsh-go-market/ 。本目录保存对应的维护源码；独立仓库以本目录内容作为根目录，`.github` 位于根目录。
+公开目录仓库为 [Aniansoda/dsh-pro](https://github.com/Aniansoda/dsh-pro)，Pages 地址为 https://ccch1mneyyy.github.io/dsh-go-market/ 。本目录保存对应的维护源码；独立仓库以本目录内容作为根目录，`.github` 位于根目录。
 
 部署配置与维护要求：
 
-- 创建 `ccch1mneyyy/dsh-go-market`，默认分支 main，允许 GitHub Actions 创建 PR，并启用 auto-merge 和 squash。
+- 创建 `Aniansoda/dsh-pro`，默认分支 main，允许 GitHub Actions 创建 PR，并启用 auto-merge 和 squash。
 - 为 main 配置严格分支保护：要求最新 base 和 `market/catalog` 状态；其他必须通过的检查也加入 required checks。按 GitHub Actions 来源约束此状态，避免其他写入者伪造。工作流检测缺少这条保护会拒绝自动合并，不会自行降低保护。
 - 在 Pages 设置选择 GitHub Actions 发布。`publish.yml` 只给部署作业 `pages:write` 和 `id-token:write`；无需 Cloudflare 密钥。
 - 单条插件 PR 用 `pull_request_target` 跑 **可信 base** 的代码，固定 base/head SHA 比较变更，再沿该 head 的 commit → tree → blob 读取唯一 JSON，验证它是普通文件；拒绝符号链接和子模块，绝不 checkout / 执行 PR 脚本。成功状态写在实际 PR head SHA 上；自动合并再次核对 SHA。其他维护变更不走自动合并，需要维护者审查与单独验证。

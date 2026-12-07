@@ -4,7 +4,7 @@
 
 [Per-scenario causes and the expanded-script replay](plan-roundtrips.en.md)
 
-The numbers and 47-test validation below belong to the fixed historical a76 version; read its resources from the [36f29cb0 snapshot](https://github.com/ccch1mneyyy/dsh-Go/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone). The [grouping report](plan-roundtrips.en.md) contains the fresh three-route replay on current main.
+The numbers and 47-test validation below belong to the fixed historical a76 version; read its resources from the [36f29cb0 snapshot](https://github.com/Aniansoda/dsh-pro/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone). The [grouping report](plan-roundtrips.en.md) contains the fresh three-route replay on current main.
 
 This comparison runs the same 25 tasks through the same production `PhoneCore`, `PhoneInterpreter`, waiter and device fixture. Only the fake model's request strategy changes. One `run` request can contain several actions, and the model counter increments at the actual request generation entry point. Reported `model_calls` values are never assigned in advance or rewritten.
 
@@ -31,7 +31,7 @@ Actual execution of all 25 scenarios produced 58→52 fake-model requests: six f
 | Events during waits | 30 | 30 | +0 |
 | Delivered fixture-noise events | 1 | 1 | +0 |
 
-The −1175 ms virtual elapsed difference is exactly `−6×200 + 5×5`: six fewer fake-model think intervals plus five additional captures. Pure waiting, user time and dispatch counts did not improve. These inputs cannot estimate real model latency, cost or device speed. Raw tables: [current individual requests](https://github.com/ccch1mneyyy/dsh-Go/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-core-runtime.tsv) and [batched plans](https://github.com/ccch1mneyyy/dsh-Go/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-plan-runtime.tsv).
+The −1175 ms virtual elapsed difference is exactly `−6×200 + 5×5`: six fewer fake-model think intervals plus five additional captures. Pure waiting, user time and dispatch counts did not improve. These inputs cannot estimate real model latency, cost or device speed. Raw tables: [current individual requests](https://github.com/Aniansoda/dsh-pro/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-core-runtime.tsv) and [batched plans](https://github.com/Aniansoda/dsh-pro/blob/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone/benchmark-plan-runtime.tsv).
 
 ### Per scenario: individual→batched
 
@@ -78,7 +78,7 @@ Both groups delivered 30 events, including 30 during waits and one fixture-noise
 
 | Group | Fixed source | Resources |
 |---|---|---|
-| Historical wait comparison | [S08 fixed commit b4870a01](https://github.com/ccch1mneyyy/dsh-Go/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone) | That commit's `benchmark-baseline.tsv`, `benchmark-events-baseline.tsv`, `benchmark-runtime.tsv`, `benchmark-runtime-events.tsv` |
+| Historical wait comparison | [S08 fixed commit b4870a01](https://github.com/Aniansoda/dsh-pro/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone) | That commit's `benchmark-baseline.tsv`, `benchmark-events-baseline.tsv`, `benchmark-runtime.tsv`, `benchmark-runtime-events.tsv` |
 | Current Core, individual requests | main `a76cbcdc8fe82133811e5fe99ede57ad6edaa1a8`, the same 25 scenarios; byte-identical to the original e042 results | `benchmark-core-baseline.tsv` / `benchmark-core-baseline-events.tsv`, and `benchmark-core-runtime.tsv` / `benchmark-core-runtime-events.tsv` |
 | Current Core, batched requests | The same a76cbcdc main, runtime wait policy and driver | `benchmark-plan-runtime.tsv` / `benchmark-plan-runtime-events.tsv` |
 
@@ -121,8 +121,8 @@ With the normal Android JVM environment:
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.*' \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.runtime.RuntimeWaiterTest' \
+  --tests 'com.aniansoda.dshpro.phone.benchmark.*' \
+  --tests 'com.aniansoda.dshpro.phone.runtime.RuntimeWaiterTest' \
   -x :app:compileFlutterBuildArm64Debug
 cd ../..
 ```

@@ -1,0 +1,137 @@
+# dsh-pro · 自动编译 APK
+#
+# 每次推送到 main（改到 app/ 或 runtime/ 时）、推 v* 标签，或在 Actions 里手动点一下，
+# 都在这台 GitHub 托管的机器上编出 arm64 的 release APK：
+#
+# - 版本号默认取 app/pubspec.yaml 的 1.1.6，也可以在手动触发时覆盖；
+# - 不内置授权素材（--no-companion），不是官方签名（没有 key.properties 时
+#   Gradle 回落到 debug 签名），装得上、能更新，但不用于上架；
+# - 产物同时作为 workflow artifact 上传；推的是 v* 标签时，再挂到同名 Release 上。
+#
+# 真机冒烟、签名与商店发布仍在本机的 tooling/build-apk.sh，流程见 docs/release.md。
+name: APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'runtime/**'
+      - 'packages/**'
+      - 'tooling/**'
+      - '.github/workflows/apk.yml'
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 版本名（不带 v），留空则读 app/pubspec.yaml
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  TZ: Asia/Shanghai
+
+jobs:
+  apk:
+    name: Build the arm64 release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read the version name
+        id: version
+        run: |
+          set -euo pipefail
+          name="${{ inputs.version }}"
+          if [ -z "$name" ]; then
+            name=$(sed -n 's/^version: *\([0-9][^+ ]*\).*/\1/p' app/pubspec.yaml | head -n1)
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "dsh-pro $name"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install the Android NDK
+        run: |
+          set -euo pipefail
+          ndk=$(grep -oE 'ndkVersion *= *"[0-9.]+"' app/android/app/build.gradle.kts | head -n1 | grep -oE '[0-9.]+' || true)
+          if [ -n "${ndk:-}" ]; then
+            echo "NDK $ndk"
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" > /dev/null
+          fi
+
+      - name: Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+
+      # Reported, never fatal: the APK job exists to produce a build; linting is
+      # ci.yml's job and a pre-existing warning must not cost the artifact.
+      - name: Analyze (report only)
+        working-directory: app
+        continue-on-error: true
+        run: flutter analyze
+
+      # The repo's one build path: it stamps a fresh versionCode, verifies the
+      # runtime bundle for the flavor and calls `flutter build apk` with the
+      # right target platform.
+      - name: Build the APK
+        env:
+          DSH_BUILD_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          bash tooling/build-apk.sh --release -f arm64 --no-companion --build-name "$DSH_BUILD_NAME"
+
+      - name: Collect the APK
+        id: apk
+        run: |
+          set -euo pipefail
+          found=$(find app/build/app/outputs/flutter-apk \( -name '*arm64*release*.apk' -o -name 'app-arm64-release.apk' \) | head -n1)
+          if [ -z "$found" ]; then
+            found=$(find app/build/app/outputs/flutter-apk -name '*.apk' | head -n1)
+          fi
+          test -n "$found"
+          out="dsh-pro-${{ steps.version.outputs.name }}-arm64.apk"
+          cp "$found" "$out"
+          sha256sum "$out" > "$out.sha256"
+          echo "path=$out" >> "$GITHUB_OUTPUT"
+          cat "$out.sha256"
+        shell: bash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsh-pro-apk-${{ steps.version.outputs.name }}
+          path: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.path }}.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach to the release when a tag was pushed
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.path }}.sha256
+          fail_on_unmatched_files: true
+          generate_release_notes: true

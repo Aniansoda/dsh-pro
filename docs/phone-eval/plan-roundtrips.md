@@ -24,9 +24,9 @@
 | 交还次数 | 3 | 3 | 3 |
 | OCR 纯边界调用 | 2 | 2 | 2 |
 
-历史 540d/a76 版本的字符总数为 `10917 / 9661 / 7358`，保留在 [36f29cb0 固定资源](https://github.com/ccch1mneyyy/dsh-Go/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone)。主线 [#2461](https://github.com/ccch1mneyyy/dsh-Go/pull/2461) 删除每个屏幕标题分隔符两侧共 8 个空格；此前 c22 版本重跑得到 `10485 / 9277 / 7070`，即分别减少 `432 / 384 / 288`，保留在 [f0659847 固定资源](https://github.com/ccch1mneyyy/dsh-Go/tree/f06598472460f2afce5643418c1f3b55655d004c/app/android/app/src/test/resources/phone)。
+历史 540d/a76 版本的字符总数为 `10917 / 9661 / 7358`，保留在 [36f29cb0 固定资源](https://github.com/Aniansoda/dsh-pro/tree/36f29cb01f205705782def92090e0e53e57e4e60/app/android/app/src/test/resources/phone)。主线 [#2461](https://github.com/Aniansoda/dsh-pro/pull/2461) 删除每个屏幕标题分隔符两侧共 8 个空格；此前 c22 版本重跑得到 `10485 / 9277 / 7070`，即分别减少 `432 / 384 / 288`，保留在 [f0659847 固定资源](https://github.com/Aniansoda/dsh-pro/tree/f06598472460f2afce5643418c1f3b55655d004c/app/android/app/src/test/resources/phone)。
 
-此前完整屏幕契约修正得到 `10485 / 9355 / 7330`，保留在 [f2a8dcd0 固定资源](https://github.com/ccch1mneyyy/dsh-Go/tree/f2a8dcd0a905d12150f44ff8e9e0beae6a08d428/app/android/app/src/test/resources/phone)。本轮两个后台场景各补上真实后台标题的标记与空格，各增加14字符，所以每条路线增加28字符；只修标题，原树和正文不变。此前的标题与完整屏幕变化不能记作合批收益。
+此前完整屏幕契约修正得到 `10485 / 9355 / 7330`，保留在 [f2a8dcd0 固定资源](https://github.com/Aniansoda/dsh-pro/tree/f2a8dcd0a905d12150f44ff8e9e0beae6a08d428/app/android/app/src/test/resources/phone)。本轮两个后台场景各补上真实后台标题的标记与空格，各增加14字符，所以每条路线增加28字符；只修标题，原树和正文不变。此前的标题与完整屏幕变化不能记作合批收益。
 
 完整等待语义同时揭示旧40次路线的一项错误：slow-navigation 的 read/tap 计划在第2步实际返回 TIMEOUT，正文仍是 Loading，原 `receive` 当场拒绝。旧假驱动没有上报等待终态，因而掩盖了这个失败。旧40次报告保留为历史工件，不能继续作为等价完成的证据。修正后的脚本独立执行 screen、tap、screen；tap 仍必须非错误并显示 Loading，最后仍用原500 ms思考后读到 Search results。2300 ms设备转移、派发次数、原断言和超时预算都没有改变；没有重试tap或把超时改成成功。
 
@@ -91,7 +91,7 @@ slow-navigation 的过渡响应标记来自原脚本要求，不查询场景ID�
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.*' \
+  --tests 'com.aniansoda.dshpro.phone.benchmark.*' \
   -x :app:compileFlutterBuildArm64Debug
 cd ../..
 ```

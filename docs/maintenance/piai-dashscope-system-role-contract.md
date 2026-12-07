@@ -8,8 +8,8 @@
 `reasoningEfforts` 映射转换为 `reasoning: true`；pi-ai 1.5.0 原有自动检测
 没有识别这组端点，因而将系统指令写成 `developer`。
 
-[#1369](https://github.com/ccch1mneyyy/dsh-Go/issues/1369) 与
-[#1139](https://github.com/ccch1mneyyy/dsh-Go/issues/1139) 报告服务端拒绝该角色，
+[#1369](https://github.com/Aniansoda/dsh-pro/issues/1369) 与
+[#1139](https://github.com/Aniansoda/dsh-pro/issues/1139) 报告服务端拒绝该角色，
 并给出使用 `system` 成功的对照。该对照是报告人陈述。
 [百炼 Chat 官方文档](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/)
 将系统消息角色规定为 `system`，并列明旧 DashScope 域名与新的 workspace
@@ -37,7 +37,7 @@
 - `maas.qianwenaiapi.com` 与 `cn-beijing.maas.qianwenaiapi.com`；
 - `{WorkspaceId}.{region}.maas.aliyuncs.com`，workspace 与 region 各占一个域名标签。
 
-[#2192](https://github.com/ccch1mneyyy/dsh-Go/issues/2192) 报告 Coding Plan
+[#2192](https://github.com/Aniansoda/dsh-pro/issues/2192) 报告 Coding Plan
 专用端点也拒绝 `developer`。其域名与路径未命中原规则。依据
 [北京地域官方地址](https://help.aliyun.com/zh/model-studio/base-url)与
 [新加坡地域官方地址](https://www.alibabacloud.com/help/en/model-studio/base-url)，

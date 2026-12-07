@@ -81,5 +81,10 @@
   "androidShellErrorInvalidResponse": "No valid native status was received. Refresh or update the app.",
   "androidShellErrorStopped": "This round has ended or is paused. Turn it on again and retry.",
   "androidShellErrorStopFailed": "Stopping was not confirmed. Refresh the status and retry stopping.",
-  "androidShellErrorUnknown": "The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command."
+  "androidShellErrorUnknown": "The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.",
+  "androidShellRoot": "Root (su)",
+  "androidShellRootHint": "For a rooted phone (Magisk, KernelSU, …): commands run as uid 0. No Shizuku, no wireless debugging. The root manager asks once; allow it and the channel opens.",
+  "androidShellRootAvailable": "su found",
+  "androidShellErrorRootMissing": "No su binary. This phone may not be rooted, or the root manager keeps su off the standard paths — 自连 ADB still works.",
+  "androidShellErrorRootDenied": "Root was not granted. Allow this app in the root manager and try again."
 }

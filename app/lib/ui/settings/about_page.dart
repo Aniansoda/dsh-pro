@@ -1,5 +1,6 @@
-// About DSH Go: app information, the original author and personal profiles,
-// then the brand mark, slogan and unofficial-app disclaimer.
+// About DSH Pro: app information, the original author, this fork's co-author
+// (阿念) and their profiles, the project repository, then the brand mark,
+// slogan and unofficial-app disclaimer.
 
 import 'dart:async';
 
@@ -98,6 +99,23 @@ class AboutPage extends ConsumerWidget {
               l10n.hubAboutGithub,
               '@${AppInfo.author}',
               AppInfo.authorGithubUrl,
+            ),
+            // 阿念: this fork's co-maintainer, right under the original author.
+            _authorLink(
+              context,
+              ref,
+              'about-coauthor-github',
+              l10n.hubAboutGithub,
+              '${AppInfo.coAuthor}  ${AppInfo.coAuthorHandle}',
+              AppInfo.coAuthorGithubUrl,
+            ),
+            _authorLink(
+              context,
+              ref,
+              'about-project-repo',
+              l10n.hubAboutGithub,
+              'Aniansoda/dsh-pro',
+              AppInfo.projectUrl,
             ),
           ],
         ),

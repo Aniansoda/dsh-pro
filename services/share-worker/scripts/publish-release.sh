@@ -13,7 +13,7 @@
 #            download/, root update.json, or GitHub Releases)
 #   China    <version>/ in the Hong Kong bucket, with ossutil or coscli; on when
 #            CN_BASE_URL (wrangler.jsonc) is set, --no-cn to leave it out
-#   GitHub   a release v<version> on ccch1mneyyy/dsh-go, with update.json, notes from
+#   GitHub   a release v<version> on Aniansoda/dsh-pro, with update.json, notes from
 #            docs/changelog.md; only with --github. Made as a draft, published at the end
 #
 # Then every file is downloaded back from every route (the channel token for R2,
@@ -124,7 +124,7 @@ wrangler_var() { wrangler_json | jq -r --arg k "$1" '.vars[$k] // ""'; }
 
 ORIGIN=${BETA_ORIGIN:-https://go.chimneys.ai}
 BUCKET=dshgo-share
-REPO=ccch1mneyyy/dsh-go
+REPO=Aniansoda/dsh-pro
 GITHUB_DOWNLOAD_BASE=${GITHUB_DOWNLOAD_BASE:-https://github.com/$REPO/releases/download}
 TOKEN_FILE=${BETA_TOKEN_FILE:-$HOME/keys/dshgo-beta-channel.token}
 CHANGELOG=${CHANGELOG:-../../docs/changelog.md}
@@ -196,7 +196,7 @@ if [[ $RUN_MODE == 1 ]]; then
     die "--run needs a DSH Run dist built with release_assets.py --channel run (got channel='${MANIFEST_CHANNEL:-release}', arm64='$ARM64')"
 else
   [[ "$MANIFEST_CHANNEL" != "run" && "$ARM64" != dsh-run-* ]] ||
-    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the DSH Go release channel"
+    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the DSH Pro release channel"
 fi
 
 # Every file SHA256SUMS lists (the APKs, the patches): there, with that SHA-256 …
@@ -400,7 +400,7 @@ ROUTES=(global)
 [[ $DL_ON == 1 ]] && ROUTES+=(dl)
 [[ $CN_ON == 1 ]] && ROUTES+=(cn)
 [[ $GITHUB == 1 ]] && ROUTES+=(github)
-echo "DSH Go $VERSION ($FULL): ${FILES[*]}"
+echo "DSH Pro $VERSION ($FULL): ${FILES[*]}"
 echo "routes: ${ROUTES[*]}$([[ $DL_ON == 1 ]] && echo " (dl: $DL_BUCKET, $DL_BASE_URL)")$([[ $CN_ON == 1 ]] && echo " (China: $CN_PROVIDER $CN_BUCKET, $CN_BASE_URL)")"
 [[ $DRY == 1 ]] && echo "dry run: nothing is uploaded, downloaded or changed"
 
@@ -448,7 +448,7 @@ $HELPERS_ZH 供自动更新与校验使用，无需手动下载。GitHub 自动�
 
 $HELPERS_EN support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.
 
-⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like DSH Go? [Star the repository](https://github.com/$REPO) — it really helps.
+⭐ 喜欢 DSH Pro 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like DSH Pro? [Star the repository](https://github.com/$REPO) — it really helps.
 
 NOTES
 cat "$TMP/notes.md" >>"$TMP/gh-notes.md"
@@ -640,7 +640,7 @@ if [[ $GITHUB == 1 ]]; then
   if [[ -z "$info" ]]; then
     pre=()
     [[ "$VERSION" == *-* ]] && pre=(--prerelease)
-    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "DSH Go $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
+    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "DSH Pro $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
       || die "gh release create failed"
   else
     GH_DRAFT=$(jq -r 'if .isDraft then 1 else 0 end' <<<"$info")

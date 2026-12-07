@@ -1,4 +1,4 @@
-package io.github.ccch1mneyyy.dsh_app.runtime
+package com.aniansoda.dshpro.runtime
 
 import java.io.File
 import java.io.IOException

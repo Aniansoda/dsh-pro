@@ -6,7 +6,7 @@ dsh-Go 的 Release 发布后，`ohos-release-dispatch.yml` 把发布事件对应
 
 ## 仓库设置
 
-1. 把本目录的 `harmony-hap.yml` 放进 `ccch1mneyyy/dsh-go-ohos-build` 私有仓 `main` 的 `.github/workflows/harmony-hap.yml`。它调用 dsh-Go 公共仓 `main` 上的 AOT 工作流。
+1. 把本目录的 `harmony-hap.yml` 放进 `Aniansoda/dsh-pro` 私有仓 `main` 的 `.github/workflows/harmony-hap.yml`。它调用 dsh-Go 公共仓 `main` 上的 AOT 工作流。
 2. 创建仅限私有构建仓、仅授予 `Actions: Read and write` 的 fine-grained PAT。把它存到公共仓的 Actions secret `OHOS_BUILD_DISPATCH_TOKEN`。它只传给 GitHub 托管机器上的派单步骤。Runner 的注册令牌另行生成。
 3. 用维护者账号为已进入 `main` 的提交发布 Release 会自动触发。若发布动作由仓库工作流的内置 `GITHUB_TOKEN` 完成，GitHub 不会转发 `release` 事件，可从 Actions 手动运行 `Queue HarmonyOS release build`，选择 `main` 或基于 `main` 的发版 tag。
 

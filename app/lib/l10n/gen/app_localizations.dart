@@ -113,13 +113,13 @@ abstract class L10n {
   /// No description provided for @a11yRestoreNotice.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。'**
+  /// **'开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Pro 里关。'**
   String get a11yRestoreNotice;
 
   /// No description provided for @a11yRestoreForceStop.
   ///
   /// In zh, this message translates to:
-  /// **'被强制停止后，重新打开 DSH Go 才能恢复。'**
+  /// **'被强制停止后，重新打开 DSH Pro 才能恢复。'**
   String get a11yRestoreForceStop;
 
   /// No description provided for @a11yRestoreGrant.
@@ -191,7 +191,7 @@ abstract class L10n {
   /// No description provided for @accessPickTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想让 DSH Go 帮你做哪些事'**
+  /// **'想让 DSH Pro 帮你做哪些事'**
   String get accessPickTitle;
 
   /// No description provided for @accessPickMessage.
@@ -461,7 +461,7 @@ abstract class L10n {
   /// No description provided for @accessPopupWhy.
   ///
   /// In zh, this message translates to:
-  /// **'手机操控做完能回到 DSH Go'**
+  /// **'手机操控做完能回到 DSH Pro'**
   String get accessPopupWhy;
 
   /// No description provided for @accessVivoPopupPath.
@@ -3566,6 +3566,36 @@ abstract class L10n {
   /// **'所选通道尚未连接。'**
   String get androidShellErrorNotConnected;
 
+  /// No description provided for @androidShellRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Root (su)'**
+  String get androidShellRoot;
+
+  /// No description provided for @androidShellRootHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a rooted phone (Magisk, KernelSU, …): commands run as uid 0. No Shizuku, no wireless debugging. The root manager asks once; allow it and the channel opens.'**
+  String get androidShellRootHint;
+
+  /// No description provided for @androidShellRootAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'su found'**
+  String get androidShellRootAvailable;
+
+  /// No description provided for @androidShellErrorRootMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No su binary. This phone may not be rooted, or the root manager keeps su off the standard paths — 自连 ADB still works.'**
+  String get androidShellErrorRootMissing;
+
+  /// No description provided for @androidShellErrorRootDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Root was not granted. Allow this app in the root manager and try again.'**
+  String get androidShellErrorRootDenied;
+
   /// No description provided for @androidShellErrorShizukuMissing.
   ///
   /// In zh, this message translates to:
@@ -5405,7 +5435,7 @@ abstract class L10n {
   /// No description provided for @botsProjectHome.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 项目主页'**
+  /// **'DSH Pro 项目主页'**
   String get botsProjectHome;
 
   /// No description provided for @botsOpenSource.
@@ -8171,7 +8201,7 @@ abstract class L10n {
   /// No description provided for @chatDownloadsFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'下载/DSH-Go 文件夹'**
+  /// **'下载/DSH-Pro 文件夹'**
   String get chatDownloadsFolderHint;
 
   /// No description provided for @chatSavedToDownloadsPath.
@@ -9671,7 +9701,7 @@ abstract class L10n {
   /// No description provided for @companionAssistantChooseHint.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。'**
+  /// **'在系统设置里把「DSH Pro 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。'**
   String get companionAssistantChooseHint;
 
   /// No description provided for @companionAssistantSelected.
@@ -10031,7 +10061,7 @@ abstract class L10n {
   /// No description provided for @companionGreetStargazer.
   ///
   /// In zh, this message translates to:
-  /// **'哇，看到你给 DSH Go 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。'**
+  /// **'哇，看到你给 DSH Pro 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。'**
   String get companionGreetStargazer;
 
   /// No description provided for @companionWake.
@@ -14043,7 +14073,7 @@ abstract class L10n {
   /// No description provided for @companionNoticesNeedsAccess.
   ///
   /// In zh, this message translates to:
-  /// **'还差一步：允许 DSH Go 读取通知'**
+  /// **'还差一步：允许 DSH Pro 读取通知'**
   String get companionNoticesNeedsAccess;
 
   /// No description provided for @companionNoticesAllow.
@@ -15159,7 +15189,7 @@ abstract class L10n {
   /// No description provided for @engineAccountReturnToDsh.
   ///
   /// In zh, this message translates to:
-  /// **'登录完成后回到 DSH Go'**
+  /// **'登录完成后回到 DSH Pro'**
   String get engineAccountReturnToDsh;
 
   /// No description provided for @engineAccountFinishingSignIn.
@@ -19119,7 +19149,7 @@ abstract class L10n {
   /// No description provided for @featuresExportDownloadsHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/DSH-Pro'**
   String get featuresExportDownloadsHint;
 
   /// No description provided for @featuresExportContents.
@@ -19641,7 +19671,7 @@ abstract class L10n {
   /// No description provided for @harmonyNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → DSH Go」里开启'**
+  /// **'没能打开系统设置。到「设置 → 通知和状态栏 → DSH Pro」里开启'**
   String get harmonyNotificationSettingsFailed;
 
   /// No description provided for @harmonySearchUnavailable.
@@ -19905,7 +19935,7 @@ abstract class L10n {
   /// No description provided for @harmonyLiveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里为 DSH Go 打开通知'**
+  /// **'在系统设置里为 DSH Pro 打开通知'**
   String get harmonyLiveBlockedText;
 
   /// No description provided for @harmonyAlertsOffTitle.
@@ -20433,7 +20463,7 @@ abstract class L10n {
   /// No description provided for @hubSettingsStorageDenied.
   ///
   /// In zh, this message translates to:
-  /// **'没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试'**
+  /// **'没有拿到存储权限。到系统设置里给 DSH Pro 开启「所有文件访问」后再试'**
   String get hubSettingsStorageDenied;
 
   /// No description provided for @hubSettingsRestartRequired.
@@ -21075,13 +21105,13 @@ abstract class L10n {
   /// No description provided for @hubAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go'**
+  /// **'关于 DSH Pro'**
   String get hubAbout;
 
   /// No description provided for @hubAboutAuthor.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 原作者'**
+  /// **'DSH Pro 原作者'**
   String get hubAboutAuthor;
 
   /// No description provided for @hubAboutWebsite.
@@ -21255,7 +21285,7 @@ abstract class L10n {
   /// No description provided for @easterEggTicketBody.
   ///
   /// In zh, this message translates to:
-  /// **'谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。'**
+  /// **'谢谢你一路点到这里。DSH Pro 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。'**
   String get easterEggTicketBody;
 
   /// No description provided for @easterEggTicketFirstEcho.
@@ -21387,7 +21417,7 @@ abstract class L10n {
   /// No description provided for @stargazerBadgeDesc.
   ///
   /// In zh, this message translates to:
-  /// **'在 GitHub 为 DSH Go 点亮星光 · 已镌刻 @{login}'**
+  /// **'在 GitHub 为 DSH Pro 点亮星光 · 已镌刻 @{login}'**
   String stargazerBadgeDesc(String login);
 
   /// No description provided for @stargazerBadgeHint.
@@ -21861,7 +21891,7 @@ abstract class L10n {
   /// No description provided for @iosFilesFolderHint.
   ///
   /// In zh, this message translates to:
-  /// **'文件 App 的 DSH Go 文件夹'**
+  /// **'文件 App 的 DSH Pro 文件夹'**
   String get iosFilesFolderHint;
 
   /// No description provided for @iosSavingToFiles.
@@ -21885,7 +21915,7 @@ abstract class L10n {
   /// No description provided for @iosNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'没能打开系统设置。到「设置 → DSH Go → 通知」里开启'**
+  /// **'没能打开系统设置。到「设置 → DSH Pro → 通知」里开启'**
   String get iosNotificationSettingsFailed;
 
   /// No description provided for @iosVoiceSystemHint.
@@ -22767,7 +22797,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 DSH Go 的快捷方式；部分桌面会在它的角上加一个小标'**
+  /// **'系统不允许把桌面图标换成任意图片，这里会另放一个打开 DSH Pro 的快捷方式；部分桌面会在它的角上加一个小标'**
   String get iconShortcutNote;
 
   /// No description provided for @iconShortcutAdded.
@@ -22785,7 +22815,7 @@ abstract class L10n {
   /// No description provided for @iconShortcutNoDialog.
   ///
   /// In zh, this message translates to:
-  /// **'没有弹窗？在系统设置里允许 DSH Go 创建桌面快捷方式'**
+  /// **'没有弹窗？在系统设置里允许 DSH Pro 创建桌面快捷方式'**
   String get iconShortcutNoDialog;
 
   /// No description provided for @iconShortcutSettings.
@@ -23223,7 +23253,7 @@ abstract class L10n {
   /// No description provided for @liveBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'请到系统设置为 DSH Go 开启「实时活动」（部分机型叫「流体云」）。'**
+  /// **'请到系统设置为 DSH Pro 开启「实时活动」（部分机型叫「流体云」）。'**
   String get liveBlockedText;
 
   /// No description provided for @liveStop.
@@ -23259,7 +23289,7 @@ abstract class L10n {
   /// No description provided for @liveIosBlockedText.
   ///
   /// In zh, this message translates to:
-  /// **'在「设置」→「DSH Go」里打开「实时活动」'**
+  /// **'在「设置」→「DSH Pro」里打开「实时活动」'**
   String get liveIosBlockedText;
 
   /// No description provided for @localeTitle.
@@ -23535,7 +23565,7 @@ abstract class L10n {
   /// No description provided for @marketDisclaimerBody.
   ///
   /// In zh, this message translates to:
-  /// **'第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Go 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Go 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Go 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。'**
+  /// **'第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Pro 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Pro 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Pro 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。'**
   String get marketDisclaimerBody;
 
   /// No description provided for @marketDisclaimerLeave.
@@ -23559,7 +23589,7 @@ abstract class L10n {
   /// No description provided for @marketSectionAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'适配 DSH Go'**
+  /// **'适配 DSH Pro'**
   String get marketSectionAdapted;
 
   /// No description provided for @marketSectionAll.
@@ -23595,7 +23625,7 @@ abstract class L10n {
   /// No description provided for @marketTierAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'适配 DSH Go'**
+  /// **'适配 DSH Pro'**
   String get marketTierAdapted;
 
   /// No description provided for @marketRiskMedium.
@@ -23685,13 +23715,13 @@ abstract class L10n {
   /// No description provided for @marketFlagNotAdapted.
   ///
   /// In zh, this message translates to:
-  /// **'未适配 DSH Go'**
+  /// **'未适配 DSH Pro'**
   String get marketFlagNotAdapted;
 
   /// No description provided for @marketFlagNotAdaptedBody.
   ///
   /// In zh, this message translates to:
-  /// **'没有声明 DSH Go 原生协议，在 App 里没有原生界面'**
+  /// **'没有声明 DSH Pro 原生协议，在 App 里没有原生界面'**
   String get marketFlagNotAdaptedBody;
 
   /// No description provided for @marketFlagOtherBody.
@@ -23751,13 +23781,13 @@ abstract class L10n {
   /// No description provided for @marketRequiresApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go'**
+  /// **'需要 DSH Pro'**
   String get marketRequiresApp;
 
   /// No description provided for @marketNeedsApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更高版本'**
+  /// **'需要 DSH Pro {version} 或更高版本'**
   String marketNeedsApp(String version);
 
   /// No description provided for @marketUpdateAvailable.
@@ -25215,7 +25245,7 @@ abstract class L10n {
   /// No description provided for @phoneDiagnosticsSaveHint.
   ///
   /// In zh, this message translates to:
-  /// **'存进 下载/DSH-Go'**
+  /// **'存进 下载/DSH-Pro'**
   String get phoneDiagnosticsSaveHint;
 
   /// No description provided for @phoneDiagnosticsNote.
@@ -25923,7 +25953,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuPermissionFailed.
   ///
   /// In zh, this message translates to:
-  /// **'未获授权，请在 Shizuku「应用管理」里允许 DSH Go'**
+  /// **'未获授权，请在 Shizuku「应用管理」里允许 DSH Pro'**
   String get phoneDndShizukuPermissionFailed;
 
   /// No description provided for @phoneDndPairedConnect.
@@ -26133,7 +26163,7 @@ abstract class L10n {
   /// No description provided for @phoneDndRootConnectedKept.
   ///
   /// In zh, this message translates to:
-  /// **'root 已连上，断开后 DSH Go 会自动重新申请。'**
+  /// **'root 已连上，断开后 DSH Pro 会自动重新申请。'**
   String get phoneDndRootConnectedKept;
 
   /// No description provided for @phoneDndRootRetry.
@@ -26163,13 +26193,13 @@ abstract class L10n {
   /// No description provided for @phoneDndGrantShizukuHint.
   ///
   /// In zh, this message translates to:
-  /// **'Shizuku 已在运行，还要给 DSH Go 授权。'**
+  /// **'Shizuku 已在运行，还要给 DSH Pro 授权。'**
   String get phoneDndGrantShizukuHint;
 
   /// No description provided for @phoneDndGrantShizuku.
   ///
   /// In zh, this message translates to:
-  /// **'授权给 DSH Go'**
+  /// **'授权给 DSH Pro'**
   String get phoneDndGrantShizuku;
 
   /// No description provided for @phoneDndShizukuAllSet.
@@ -26193,7 +26223,7 @@ abstract class L10n {
   /// No description provided for @phoneDndShizukuGranted.
   ///
   /// In zh, this message translates to:
-  /// **'已授权给 DSH Go'**
+  /// **'已授权给 DSH Pro'**
   String get phoneDndShizukuGranted;
 
   /// No description provided for @phoneDndShizukuCompatibility.
@@ -26409,7 +26439,7 @@ abstract class L10n {
   /// No description provided for @phoneOpenAppInfoFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开应用信息，请到「设置 → 应用」里找到 DSH Go'**
+  /// **'打不开应用信息，请到「设置 → 应用」里找到 DSH Pro'**
   String get phoneOpenAppInfoFailed;
 
   /// No description provided for @phoneStopFailed.
@@ -26907,19 +26937,19 @@ abstract class L10n {
   /// No description provided for @phoneRestrictedTryOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'先在「悬浮窗」里点一次 DSH Go 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
+  /// **'先在「悬浮窗」里点一次 DSH Pro 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。'**
   String get phoneRestrictedTryOverlay;
 
   /// No description provided for @phoneRestrictedBackOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'回到「悬浮窗」设置，打开 DSH Go。'**
+  /// **'回到「悬浮窗」设置，打开 DSH Pro。'**
   String get phoneRestrictedBackOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiOverlay.
   ///
   /// In zh, this message translates to:
-  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DSH Go 即可。'**
+  /// **'华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DSH Pro 即可。'**
   String get phoneRestrictedHuaweiOverlay;
 
   /// No description provided for @phoneRestrictedHuaweiAccessibility.
@@ -27747,7 +27777,7 @@ abstract class L10n {
   /// No description provided for @phoneReturnAfterDone.
   ///
   /// In zh, this message translates to:
-  /// **'完成后返回 DSH Go'**
+  /// **'完成后返回 DSH Pro'**
   String get phoneReturnAfterDone;
 
   /// No description provided for @phoneReturnAfterDoneHint.
@@ -28245,7 +28275,7 @@ abstract class L10n {
   /// No description provided for @phoneSelfCheckSaved.
   ///
   /// In zh, this message translates to:
-  /// **'报告已存入 下载/DSH-Go'**
+  /// **'报告已存入 下载/DSH-Pro'**
   String get phoneSelfCheckSaved;
 
   /// No description provided for @phoneSelfCheckSaveFailed.
@@ -28629,7 +28659,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundGuideBody.
   ///
   /// In zh, this message translates to:
-  /// **'需要确认时会弹出 DSH Go 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。'**
+  /// **'需要确认时会弹出 DSH Pro 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。'**
   String get phoneBackgroundGuideBody;
 
   /// No description provided for @phoneBackgroundOemHint.
@@ -28641,7 +28671,7 @@ abstract class L10n {
   /// No description provided for @phoneBackgroundReturnHint.
   ///
   /// In zh, this message translates to:
-  /// **'若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DSH Go。'**
+  /// **'若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DSH Pro。'**
   String get phoneBackgroundReturnHint;
 
   /// No description provided for @phoneBackgroundGotIt.
@@ -28665,7 +28695,7 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedUpgrade.
   ///
   /// In zh, this message translates to:
-  /// **'当前版本暂不支持该特权通道，请更新 DSH Go。'**
+  /// **'当前版本暂不支持该特权通道，请更新 DSH Pro。'**
   String get phonePrivilegedUpgrade;
 
   /// No description provided for @phonePrivilegedSui.
@@ -28731,13 +28761,13 @@ abstract class L10n {
   /// No description provided for @phonePrivilegedRootRiskTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH Go root 权限？'**
+  /// **'给 DSH Pro root 权限？'**
   String get phonePrivilegedRootRiskTitle;
 
   /// No description provided for @phonePrivilegedRootRiskBody.
   ///
   /// In zh, this message translates to:
-  /// **'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DSH Go 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。'**
+  /// **'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DSH Pro 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。'**
   String get phonePrivilegedRootRiskBody;
 
   /// No description provided for @phoneKeepTitle.
@@ -28749,19 +28779,19 @@ abstract class L10n {
   /// No description provided for @phoneKeepRootDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
+  /// **'断开、重开 App 或重启手机后，DSH Pro 会自己再向 root 管理器申请；给不给仍由管理器决定。'**
   String get phoneKeepRootDescription;
 
   /// No description provided for @phoneKeepSharedDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的授权自己连回去，不会替你申请授权。'**
+  /// **'断开、重开 App 或重启手机后，DSH Pro 用已有的授权自己连回去，不会替你申请授权。'**
   String get phoneKeepSharedDescription;
 
   /// No description provided for @phoneKeepAdbDescription.
   ///
   /// In zh, this message translates to:
-  /// **'断开、重开 App 或重启手机后，DSH Go 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
+  /// **'断开、重开 App 或重启手机后，DSH Pro 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。'**
   String get phoneKeepAdbDescription;
 
   /// No description provided for @phoneKeepRestoring.
@@ -29667,7 +29697,7 @@ abstract class L10n {
   /// No description provided for @phoneModeAutoNote.
   ///
   /// In zh, this message translates to:
-  /// **'系统设置和权限页面、密码和验证码、DSH Go 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
+  /// **'系统设置和权限页面、密码和验证码、DSH Pro 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。'**
   String get phoneModeAutoNote;
 
   /// No description provided for @phoneModeAutoUnlockNote.
@@ -29703,7 +29733,7 @@ abstract class L10n {
   /// No description provided for @phoneYoursOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 自身'**
+  /// **'DSH Pro 自身'**
   String get phoneYoursOwnApp;
 
   /// No description provided for @phoneYoursDenyList.
@@ -29751,13 +29781,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnApp.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 自身'**
+  /// **'DSH Pro 自身'**
   String get phoneUnlockOwnApp;
 
   /// No description provided for @phoneUnlockOwnAppHint.
   ///
   /// In zh, this message translates to:
-  /// **'读取和打开 DSH Go 的界面'**
+  /// **'读取和打开 DSH Pro 的界面'**
   String get phoneUnlockOwnAppHint;
 
   /// No description provided for @phoneUnlockBusy.
@@ -29817,7 +29847,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockConfirmOwnAppTitle.
   ///
   /// In zh, this message translates to:
-  /// **'允许 AI 读取 DSH Go 自身？'**
+  /// **'允许 AI 读取 DSH Pro 自身？'**
   String get phoneUnlockConfirmOwnAppTitle;
 
   /// No description provided for @phoneUnlockCanTitle.
@@ -29901,13 +29931,13 @@ abstract class L10n {
   /// No description provided for @phoneUnlockOwnAppCan1.
   ///
   /// In zh, this message translates to:
-  /// **'打开 DSH Go 的页面；点按和输入仍然不允许'**
+  /// **'打开 DSH Pro 的页面；点按和输入仍然不允许'**
   String get phoneUnlockOwnAppCan1;
 
   /// No description provided for @phoneUnlockOwnAppCan2.
   ///
   /// In zh, this message translates to:
-  /// **'读取 DSH Go 界面上的对话和设置'**
+  /// **'读取 DSH Pro 界面上的对话和设置'**
   String get phoneUnlockOwnAppCan2;
 
   /// No description provided for @phoneUnlockOwnAppRisk1.
@@ -29937,7 +29967,7 @@ abstract class L10n {
   /// No description provided for @phoneUnlockDisclaimer3.
   ///
   /// In zh, this message translates to:
-  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，DSH Go 及其开发者不承担责任。'**
+  /// **'由此造成的账号、资金、数据或设备损失由你自行承担，DSH Pro 及其开发者不承担责任。'**
   String get phoneUnlockDisclaimer3;
 
   /// No description provided for @phoneUnlockDisclaimer4.
@@ -30810,6 +30840,96 @@ abstract class L10n {
   /// **'这台主机的设置是只读的'**
   String get pluginsSettingsReadOnly;
 
+  /// No description provided for @pluginsInstallFromGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'Install from a GitHub address'**
+  String get pluginsInstallFromGithub;
+
+  /// No description provided for @pluginsGithubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Install a plugin from GitHub'**
+  String get pluginsGithubTitle;
+
+  /// No description provided for @pluginsGithubHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a repository address, e.g. https://github.com/OWNER/REPO, or point at a subdirectory /tree/main/plugins/foo. The app downloads it, finds the one directory with a dsh.bundle, and hands it to the same install queue.'**
+  String get pluginsGithubHint;
+
+  /// No description provided for @pluginsGithubField.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub address'**
+  String get pluginsGithubField;
+
+  /// No description provided for @pluginsGithubProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading and packing the plugin…'**
+  String get pluginsGithubProgress;
+
+  /// No description provided for @pluginsGithubDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get pluginsGithubDownloading;
+
+  /// No description provided for @pluginsGithubPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing'**
+  String get pluginsGithubPacking;
+
+  /// No description provided for @pluginsGithubInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'That does not read as OWNER/REPO — check the address and try again.'**
+  String get pluginsGithubInvalidUrl;
+
+  /// No description provided for @pluginsGithubNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Repository not found: private, mistyped, or deleted.'**
+  String get pluginsGithubNotFound;
+
+  /// No description provided for @pluginsGithubNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed: network, proxy, or GitHub rate limit. Try again later.'**
+  String get pluginsGithubNetwork;
+
+  /// No description provided for @pluginsGithubNoPlugin.
+  ///
+  /// In en, this message translates to:
+  /// **'No plugin in that repository: no package.json there has a dsh.bundle.'**
+  String get pluginsGithubNoPlugin;
+
+  /// No description provided for @pluginsGithubTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That repository is larger than the import limit.'**
+  String get pluginsGithubTooLarge;
+
+  /// No description provided for @pluginsGithubReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not unpack it — probably not a standard tarball.'**
+  String get pluginsGithubReadFailed;
+
+  /// No description provided for @pluginsGithubFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found plugin {name} {version}'**
+  String pluginsGithubFound(String name, String version);
+
+  /// No description provided for @pluginsGithubInstallAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and install'**
+  String get pluginsGithubInstallAction;
+
   /// No description provided for @pluginsImportLocal.
   ///
   /// In zh, this message translates to:
@@ -30915,7 +31035,7 @@ abstract class L10n {
   /// No description provided for @pluginsProfileTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 配置'**
+  /// **'DSH Pro 配置'**
   String get pluginsProfileTitle;
 
   /// No description provided for @pluginsGistTokenInvalid.
@@ -31935,7 +32055,7 @@ abstract class L10n {
   /// No description provided for @pluginsNotificationSettingsFailed.
   ///
   /// In zh, this message translates to:
-  /// **'打不开系统设置，请前往「设置 › 应用 › DSH Go › 通知」开启'**
+  /// **'打不开系统设置，请前往「设置 › 应用 › DSH Pro › 通知」开启'**
   String get pluginsNotificationSettingsFailed;
 
   /// No description provided for @pluginsSystemNotificationsOff.
@@ -32403,7 +32523,7 @@ abstract class L10n {
   /// No description provided for @pluginsPluginShareTitle.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 插件'**
+  /// **'DSH Pro 插件'**
   String get pluginsPluginShareTitle;
 
   /// No description provided for @pluginsShareSheetOpenFailed.
@@ -32823,7 +32943,7 @@ abstract class L10n {
   /// No description provided for @plugslotsIssueNeedsApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更新版本'**
+  /// **'需要 DSH Pro {version} 或更新版本'**
   String plugslotsIssueNeedsApp(String version);
 
   /// No description provided for @plugslotsIssueNewerProtocol.
@@ -33969,7 +34089,7 @@ abstract class L10n {
   /// No description provided for @remoteErrUpdateNeeded.
   ///
   /// In zh, this message translates to:
-  /// **'版本不匹配，请更新 DSH Go 和主机上的远程插件'**
+  /// **'版本不匹配，请更新 DSH Pro 和主机上的远程插件'**
   String get remoteErrUpdateNeeded;
 
   /// No description provided for @remoteErrVersionIncompatible.
@@ -36519,7 +36639,7 @@ abstract class L10n {
   /// No description provided for @remotePairNeedsDeepSeekBody.
   ///
   /// In zh, this message translates to:
-  /// **'请先在 DSH Go 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
+  /// **'请先在 DSH Pro 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。'**
   String get remotePairNeedsDeepSeekBody;
 
   /// No description provided for @remotePairScanHint.
@@ -36711,7 +36831,7 @@ abstract class L10n {
   /// No description provided for @remotePairErrInvalidCode.
   ///
   /// In zh, this message translates to:
-  /// **'这不是 DSH Go 的配对二维码'**
+  /// **'这不是 DSH Pro 的配对二维码'**
   String get remotePairErrInvalidCode;
 
   /// No description provided for @remotePairErrOtherServer.
@@ -36981,7 +37101,7 @@ abstract class L10n {
   /// No description provided for @riskPetOverlayBody.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置给 DSH Go 开「显示在其他应用上层」，宠物就能跨 App 出现。'**
+  /// **'在系统设置给 DSH Pro 开「显示在其他应用上层」，宠物就能跨 App 出现。'**
   String get riskPetOverlayBody;
 
   /// No description provided for @riskPetOverlayAction.
@@ -37011,25 +37131,25 @@ abstract class L10n {
   /// No description provided for @askAiAboutApp.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go App：{question}'**
+  /// **'关于 DSH Pro App：{question}'**
   String askAiAboutApp(String question);
 
   /// No description provided for @askAiWithGuide.
   ///
   /// In zh, this message translates to:
-  /// **'关于 DSH Go App：{question}\n请按附件里的使用说明回答。'**
+  /// **'关于 DSH Pro App：{question}\n请按附件里的使用说明回答。'**
   String askAiWithGuide(String question);
 
   /// No description provided for @askAiNoGuide.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机没有 DSH Go 使用说明，回答可能不准确'**
+  /// **'这台主机没有 DSH Pro 使用说明，回答可能不准确'**
   String get askAiNoGuide;
 
   /// No description provided for @askAiQuestionOverview.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 能做什么？我该从哪里开始？'**
+  /// **'DSH Pro 能做什么？我该从哪里开始？'**
   String get askAiQuestionOverview;
 
   /// No description provided for @askAiQuestionPhoneControl.
@@ -38643,7 +38763,7 @@ abstract class L10n {
   /// No description provided for @shellUsageTermsBody.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。'**
+  /// **'DSH Pro 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。'**
   String get shellUsageTermsBody;
 
   /// No description provided for @shellUsageDisclaimerTitle.
@@ -39849,7 +39969,7 @@ abstract class L10n {
   /// No description provided for @shellSkillInstallPrompt.
   ///
   /// In zh, this message translates to:
-  /// **'请在这台主机上安装 DSH Go 的界面技能 {skill}：'**
+  /// **'请在这台主机上安装 DSH Pro 的界面技能 {skill}：'**
   String shellSkillInstallPrompt(String skill);
 
   /// No description provided for @shellSkillInstallDirectory.
@@ -40731,7 +40851,7 @@ abstract class L10n {
   /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'{hours, plural, =0{本鱼已经在 DSH Go 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Go 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Go 里陪你 {hours} 个小时啦⁠~}}'**
+  /// **'{hours, plural, =0{本鱼已经在 DSH Pro 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Pro 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Pro 里陪你 {hours} 个小时啦⁠~}}'**
   String starPromptTitle(int hours);
 
   /// No description provided for @starPromptBody.
@@ -40749,7 +40869,7 @@ abstract class L10n {
   /// The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Go，本鱼也会更有干劲！'**
+  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Pro，本鱼也会更有干劲！'**
   String get starPromptBody2;
 
   /// No description provided for @starPromptPlea2.
@@ -40761,7 +40881,7 @@ abstract class L10n {
   /// The third ask (5 hours).
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！'**
+  /// **'DSH Pro 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！'**
   String get starPromptBody3;
 
   /// No description provided for @starPromptPlea3.
@@ -40773,7 +40893,7 @@ abstract class L10n {
   /// The fourth ask (10 hours).
   ///
   /// In zh, this message translates to:
-  /// **'这么久了，本鱼一直都在。如果 DSH Go 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
+  /// **'这么久了，本鱼一直都在。如果 DSH Pro 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
   String get starPromptBody4;
 
   /// No description provided for @starPromptPlea4.
@@ -40815,19 +40935,19 @@ abstract class L10n {
   /// No description provided for @starSettingsTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH Go 点个 star'**
+  /// **'给 DSH Pro 点个 star'**
   String get starSettingsTitle;
 
   /// The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 满月啦⁠~'**
+  /// **'DSH Pro 满月啦⁠~'**
   String get starMonthTitle;
 
   /// No description provided for @starMonthBody.
   ///
   /// In zh, this message translates to:
-  /// **'公测一个月，DSH Go 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？'**
+  /// **'公测一个月，DSH Pro 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？'**
   String get starMonthBody;
 
   /// No description provided for @starMonthPlea.
@@ -40887,7 +41007,7 @@ abstract class L10n {
   /// No description provided for @stateDiagnosticsSubject.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 诊断包'**
+  /// **'DSH Pro 诊断包'**
   String get stateDiagnosticsSubject;
 
   /// No description provided for @stateStoragePermission.
@@ -43197,7 +43317,7 @@ abstract class L10n {
   /// No description provided for @systemActionsOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'已开启，回到 DSH Go 才能用'**
+  /// **'已开启，回到 DSH Pro 才能用'**
   String get systemActionsOffScreen;
 
   /// No description provided for @systemActionsConnecting.
@@ -43239,13 +43359,13 @@ abstract class L10n {
   /// No description provided for @systemActionsOnScreenTitle.
   ///
   /// In zh, this message translates to:
-  /// **'只在 DSH Go 在屏幕上时有效'**
+  /// **'只在 DSH Pro 在屏幕上时有效'**
   String get systemActionsOnScreenTitle;
 
   /// No description provided for @systemActionsOnScreenBody.
   ///
   /// In zh, this message translates to:
-  /// **'系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DSH Go 才能继续。'**
+  /// **'系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DSH Pro 才能继续。'**
   String get systemActionsOnScreenBody;
 
   /// No description provided for @systemActionsCanTitle.
@@ -43449,7 +43569,7 @@ abstract class L10n {
   /// No description provided for @systemActionsDisclosureWhenBody.
   ///
   /// In zh, this message translates to:
-  /// **'仅在对话需要且 DSH Go 位于前台时执行。默认每次询问，「完全权限」对话除外。'**
+  /// **'仅在对话需要且 DSH Pro 位于前台时执行。默认每次询问，「完全权限」对话除外。'**
   String get systemActionsDisclosureWhenBody;
 
   /// No description provided for @systemActionsDisclosureWhoTitle.
@@ -43497,7 +43617,7 @@ abstract class L10n {
   /// No description provided for @systemActionsHandoffNote.
   ///
   /// In zh, this message translates to:
-  /// **'处理完切回 DSH Go 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。'**
+  /// **'处理完切回 DSH Pro 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。'**
   String get systemActionsHandoffNote;
 
   /// No description provided for @systemActionsHandoffFailed.
@@ -43551,7 +43671,7 @@ abstract class L10n {
   /// No description provided for @systemActionsResultOffScreen.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Go 不在屏幕上，没有执行。'**
+  /// **'DSH Pro 不在屏幕上，没有执行。'**
   String get systemActionsResultOffScreen;
 
   /// No description provided for @systemActionsResultUnavailable.
@@ -45573,7 +45693,7 @@ abstract class L10n {
   /// No description provided for @tavernStorybookMadeWith.
   ///
   /// In zh, this message translates to:
-  /// **'用 DSH Go 酒馆写成'**
+  /// **'用 DSH Pro 酒馆写成'**
   String get tavernStorybookMadeWith;
 
   /// No description provided for @tavernStorybookContents.
@@ -50691,7 +50811,7 @@ abstract class L10n {
   /// No description provided for @updateSettingsOpenFailedMessage.
   ///
   /// In zh, this message translates to:
-  /// **'到「设置 → 应用 → DSH Go」里允许「安装未知应用」，再回来安装。'**
+  /// **'到「设置 → 应用 → DSH Pro」里允许「安装未知应用」，再回来安装。'**
   String get updateSettingsOpenFailedMessage;
 
   /// No description provided for @updateInstallCancelled.
@@ -50841,7 +50961,7 @@ abstract class L10n {
   /// No description provided for @updateInstallKeepsData.
   ///
   /// In zh, this message translates to:
-  /// **'安装时 DSH Go 会退出，对话和设置都会保留'**
+  /// **'安装时 DSH Pro 会退出，对话和设置都会保留'**
   String get updateInstallKeepsData;
 
   /// No description provided for @updateNoCompatiblePackage.
@@ -50907,7 +51027,7 @@ abstract class L10n {
   /// No description provided for @updateAllowInstall.
   ///
   /// In zh, this message translates to:
-  /// **'允许 DSH Go 安装应用'**
+  /// **'允许 DSH Pro 安装应用'**
   String get updateAllowInstall;
 
   /// No description provided for @updateAllowInstallMessage.
@@ -50961,7 +51081,7 @@ abstract class L10n {
   /// No description provided for @updateExportApkMessage.
   ///
   /// In zh, this message translates to:
-  /// **'将已校验的安装包复制到「下载/DSH-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。'**
+  /// **'将已校验的安装包复制到「下载/DSH-Pro」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。'**
   String get updateExportApkMessage;
 
   /// No description provided for @updateExportApkDone.
@@ -51039,7 +51159,7 @@ abstract class L10n {
   /// No description provided for @usageStatsSection.
   ///
   /// In zh, this message translates to:
-  /// **'改进 DSH Go'**
+  /// **'改进 DSH Pro'**
   String get usageStatsSection;
 
   /// No description provided for @usageStatsFooter.
@@ -51057,7 +51177,7 @@ abstract class L10n {
   /// No description provided for @usageUpgradeNotice.
   ///
   /// In zh, this message translates to:
-  /// **'新增匿名使用统计，帮我们把 DSH Go 做得更好。\n不含对话和个人信息。'**
+  /// **'新增匿名使用统计，帮我们把 DSH Pro 做得更好。\n不含对话和个人信息。'**
   String get usageUpgradeNotice;
 
   /// No description provided for @usageV4Welcome.
@@ -52167,7 +52287,7 @@ abstract class L10n {
   /// No description provided for @viewTipShareIn.
   ///
   /// In zh, this message translates to:
-  /// **'从别的 App 分享文字或图片给 DSH Go，直接开新对话'**
+  /// **'从别的 App 分享文字或图片给 DSH Pro，直接开新对话'**
   String get viewTipShareIn;
 
   /// No description provided for @viewTipShareSelect.
@@ -52587,7 +52707,7 @@ abstract class L10n {
   /// No description provided for @viewContinueHeader.
   ///
   /// In zh, this message translates to:
-  /// **'> 分享的 DSH Go 对话 · {value}\n'**
+  /// **'> 分享的 DSH Pro 对话 · {value}\n'**
   String viewContinueHeader(String value);
 
   /// No description provided for @viewContinueUser.
@@ -52683,7 +52803,7 @@ abstract class L10n {
   /// No description provided for @viewShareLinkText.
   ///
   /// In zh, this message translates to:
-  /// **'「{first}」· DSH Go 对话\n{second}'**
+  /// **'「{first}」· DSH Pro 对话\n{second}'**
   String viewShareLinkText(String first, String second);
 
   /// No description provided for @viewShareEmpty.
@@ -52707,7 +52827,7 @@ abstract class L10n {
   /// No description provided for @viewShareFileHint.
   ///
   /// In zh, this message translates to:
-  /// **'在 DSH Go 里回放、接着聊'**
+  /// **'在 DSH Pro 里回放、接着聊'**
   String get viewShareFileHint;
 
   /// No description provided for @viewShareWebHint.
@@ -54699,7 +54819,7 @@ abstract class L10n {
   /// No description provided for @workshopMinApp.
   ///
   /// In zh, this message translates to:
-  /// **'需要 DSH Go {version} 或更新的版本。'**
+  /// **'需要 DSH Pro {version} 或更新的版本。'**
   String workshopMinApp(String version);
 
   /// No description provided for @workshopInstalledVersion.

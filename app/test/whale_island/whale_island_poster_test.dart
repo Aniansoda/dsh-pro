@@ -39,7 +39,7 @@ class _FakeMediaChannel extends MediaChannel {
   Future<String> saveImage(Uint8List bytes, {required String name, required String mime}) async {
     if (throwError != null) throw throwError!;
     saved.add((bytes: bytes, name: name, mime: mime));
-    return 'Pictures/DSH Go/$name';
+    return 'Pictures/DSH Pro/$name';
   }
 }
 
@@ -105,7 +105,7 @@ void main() {
       expect(find.text('NO. 00042  ◆  ID #1048576'), findsOneWidget);
       expect(find.textContaining('@flyingfish_dev'), findsOneWidget);
       expect(find.textContaining(english ? '19 days together' : '同行 19 天'), findsOneWidget);
-      expect(find.text('DSH-Go  ·  github.com/ccch1mneyyy/dsh-go'), findsOneWidget);
+      expect(find.text('DSH-Pro  ·  github.com/Aniansoda/dsh-pro'), findsOneWidget);
       expect(
         find.text(english ? '1 of 829,440 unique dioramas · Numbered edition' : '829,440 种绝版基因 · 全球唯一顺号藏品'),
         findsOneWidget,
@@ -191,7 +191,7 @@ void main() {
                 },
                 onSavePng: (bytes, fileName) async {
                   savedFiles.add((bytes, fileName));
-                  return 'Pictures/DSH Go/$fileName';
+                  return 'Pictures/DSH Pro/$fileName';
                 },
                 onSharePng: (bytes, fileName, text) async {
                   sharedCalls.add((bytes, fileName, text));
@@ -221,7 +221,7 @@ void main() {
     expect(sharedCalls.single.$1, _samplePngBytes);
     expect(sharedCalls.single.$2, 'dsh_whale_island_no_00042.png');
     expect(sharedCalls.single.$3, contains('NO. 00042'));
-    expect(sharedCalls.single.$3, contains('github.com/ccch1mneyyy/dsh-go'));
+    expect(sharedCalls.single.$3, contains('github.com/Aniansoda/dsh-pro'));
 
     // Let saved-check reset timer settle cleanly.
     await tester.pump(const Duration(seconds: 2));

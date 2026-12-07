@@ -8,14 +8,32 @@ String? _code(Object? value) =>
 int? _nonNegativeInt(Object? value) => value is int && value >= 0 ? value : null;
 
 enum AndroidShellBackend {
+  /// Self-ADB over 无线调试: no root, runs as the `shell` user (uid 2000).
+  adb,
   shizuku,
-  adb;
+  /// `su`: runs as uid 0. Only offered where a root manager answers.
+  root;
 
   static AndroidShellBackend? parse(Object? value) => switch (value) {
-    'shizuku' => shizuku,
     'adb' => adb,
+    'shizuku' => shizuku,
+    'root' => root,
     _ => null,
   };
+}
+
+/// What the `su` side of the page knows: whether a root binary is installed and
+/// whether this app has been granted it.
+class AndroidShellRootStatus {
+  const AndroidShellRootStatus({this.available = false, this.granted = false});
+
+  factory AndroidShellRootStatus.fromMap(Map<Object?, Object?> value) => AndroidShellRootStatus(
+    available: value['available'] == true,
+    granted: value['granted'] == true,
+  );
+
+  final bool available;
+  final bool granted;
 }
 
 class AndroidShellShizukuStatus {
@@ -53,6 +71,7 @@ class AndroidShellStatus {
     this.reasonCode,
     this.shizuku = const AndroidShellShizukuStatus(),
     this.adb = const AndroidShellAdbStatus(),
+    this.root = const AndroidShellRootStatus(),
     this.limits = const {},
   });
 
@@ -76,6 +95,7 @@ class AndroidShellStatus {
       reasonCode: _code(value['reasonCode']),
       shizuku: AndroidShellShizukuStatus.fromMap(_map(value['shizuku'])),
       adb: AndroidShellAdbStatus.fromMap(_map(value['adb'])),
+      root: AndroidShellRootStatus.fromMap(_map(value['root'])),
       limits: Map.unmodifiable({
         for (final key in const ['defaultTimeoutMs', 'maxTimeoutMs', 'maxOutputBytes', 'maxCommandBytes'])
           key: ?_nonNegativeInt(limits[key]),
@@ -91,6 +111,7 @@ class AndroidShellStatus {
   final String? reasonCode;
   final AndroidShellShizukuStatus shizuku;
   final AndroidShellAdbStatus adb;
+  final AndroidShellRootStatus root;
   final Map<String, int> limits;
 }
 

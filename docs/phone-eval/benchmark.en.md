@@ -2,7 +2,7 @@
 
 [中文](benchmark.md) · [Evaluation workflow](README.en.md)
 
-This document describes the current single-request benchmark. The four resources from before the launch-wait change remain available at [fixed commit b4870a01](https://github.com/ccch1mneyyy/dsh-Go/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone); current resources with the same names do not represent that historical run. See the [same-task request strategy comparison](plan-benchmark.en.md) for the separately named current-Core baselines, regression entry points and batched plans.
+This document describes the current single-request benchmark. The four resources from before the launch-wait change remain available at [fixed commit b4870a01](https://github.com/Aniansoda/dsh-pro/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone); current resources with the same names do not represent that historical run. See the [same-task request strategy comparison](plan-benchmark.en.md) for the separately named current-Core baselines, regression entry points and batched plans.
 
 These JVM benchmarks feed deterministic device screens, accessibility events and scripted model requests through production `PhoneCore`. The 25 scenarios cover search, forms, toggles, paging, ads, slow navigation, continuous events, duplicate labels, keyboards, denied confirmations, handoffs, collection, background routing and text fallback boundaries. The default uses the baseline wait policy. See the [25-scenario wait comparison](wait-benchmark.en.md) for the production-waiter results. Neither establishes real-device speed or success rates.
 
@@ -13,7 +13,7 @@ The existing Android JVM job runs `PhoneDeviceBenchmarkTest` and uploads a `phon
 ```bash
 cd app/android
 gradle :app:testArm64DebugUnitTest \
-  --tests 'io.github.ccch1mneyyy.dsh_app.phone.benchmark.PhoneDeviceBenchmarkTest' \
+  --tests 'com.aniansoda.dshpro.phone.benchmark.PhoneDeviceBenchmarkTest' \
   -x :app:compileFlutterBuildArm64Debug
 ```
 

@@ -2,7 +2,7 @@
 // backed by a singleton SQLite Durable Object (WhaleIslandRegistry).
 //
 //   POST /api/island/claim   verify GitHub Bearer token + 204 star on
-//                            ccch1mneyyy/dsh-go, then atomically claim or
+//                            Aniansoda/dsh-pro, then atomically claim or
 //                            return the user's permanent numbered island
 //   GET  /api/island/stats   public count of claimed islands (no PII)
 
@@ -90,7 +90,7 @@ function cancelBody(response: Response): void {
 }
 
 /** Verifies the GitHub OAuth token and confirms the user has starred
- *  `ccch1mneyyy/dsh-go` (HTTP 204). Never logs or echoes the token. */
+ *  `Aniansoda/dsh-pro` (HTTP 204). Never logs or echoes the token. */
 export async function verifyGitHubStargazer(
   token: string,
   fetcher: GitHubFetch = (input, init) => fetch(input, init),

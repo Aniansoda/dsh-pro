@@ -51,8 +51,8 @@ function makeDist(version) {
   const patch = file(patchName(version), 70_000);
   writeFileSync(join(dir, 'SHA256SUMS'), sums.join('\n') + '\n');
   writeFileSync(join(dir, 'update.json'), JSON.stringify({
-    schema: 1, version: `${version}+10291200`, tag: `v${version}`, title: `DSH Go ${version}`, publishedAt: '2026-10-29T04:00:00Z',
-    notes: '', page: `https://github.com/ccch1mneyyy/dsh-go/releases/tag/v${version}`, assets,
+    schema: 1, version: `${version}+10291200`, tag: `v${version}`, title: `DSH Pro ${version}`, publishedAt: '2026-10-29T04:00:00Z',
+    notes: '', page: `https://github.com/Aniansoda/dsh-pro/releases/tag/v${version}`, assets,
     patches: { arm64: [{ from: 'ab'.repeat(32), fromVersion: '0.9.0+10200000', ...patch }] },
   }, null, 2));
   return dir;
@@ -210,7 +210,7 @@ function dryRuns() {
   const runMisused = publish(runDist, ['--dry-run'], { PATH, CN_BASE_URL: '' });
   check(runMisused.code === 1 && runMisused.out.includes('pass --run'), 'DSH Run dist is refused without --run', runMisused.out);
   const releaseMisused = publish(dist, ['--run', '--dry-run'], { PATH });
-  check(releaseMisused.code === 1 && releaseMisused.out.includes('--channel run'), 'DSH Go dist is refused with --run', releaseMisused.out);
+  check(releaseMisused.code === 1 && releaseMisused.out.includes('--channel run'), 'DSH Pro dist is refused with --run', releaseMisused.out);
   const runGithub = publish(runDist, ['--run', '--github', '--dry-run'], { PATH });
   check(runGithub.code === 1 && runGithub.out.includes('not GitHub'), '--run refuses --github', runGithub.out);
   check(publish(dist, ['--dry-run', '--skip-verify', '--no-latest'], { PATH, CN_BASE_URL: '' }).code === 0, '--skip-verify --no-latest is fine');
@@ -287,12 +287,12 @@ async function realRun(mode, provider) {
     check(readdirSync(join(served, 'cn', VERSION)).sort().join(' ') === files, `${mode}: China has every file in SHA256SUMS`);
     check(readdirSync(join(served, 'dl', 'download', VERSION)).sort().join(' ') === `${files} update.json`, `${mode}: dl has every file in SHA256SUMS, and update.json`);
     const dl = JSON.parse(readFileSync(join(served, 'dl', 'update.json'), 'utf8'));
-    check(dl.version === `${VERSION}+10291200` && dl.assets.arm64.url === `${dlBase}download/${VERSION}/${apk}` && dl.page === `https://github.com/ccch1mneyyy/dsh-go/releases/tag/${tag}`
+    check(dl.version === `${VERSION}+10291200` && dl.assets.arm64.url === `${dlBase}download/${VERSION}/${apk}` && dl.page === `https://github.com/Aniansoda/dsh-pro/releases/tag/${tag}`
       && dl.notesByLocale.zh && !('routes' in dl) && dl.patches.arm64[0].name === patchName(VERSION) && !('url' in dl.patches.arm64[0]), `${mode}: dl's update.json: absolute APK URLs on dl, the patches as release_assets.py wrote them`);
     check(readFileSync(join(served, 'dl', 'download', VERSION, 'update.json'), 'utf8') === readFileSync(join(served, 'dl', 'update.json'), 'utf8'), `${mode}: dl keeps the version's copy`);
     const gh = JSON.parse(readFileSync(join(served, 'gh', tag, 'update.json'), 'utf8'));
     const release = JSON.parse(readFileSync(join(served, 'gh', tag, '.release.json'), 'utf8'));
-    check(!existsSync(join(served, 'gh', '_drafts', tag)) && release.title === `DSH Go ${VERSION}` && /### 中文\n[\s\S]+\n### English\n/.test(release.notes), `${mode}: GitHub release published, notes from the changelog`);
+    check(!existsSync(join(served, 'gh', '_drafts', tag)) && release.title === `DSH Pro ${VERSION}` && /### 中文\n[\s\S]+\n### English\n/.test(release.notes), `${mode}: GitHub release published, notes from the changelog`);
     check(!('url' in gh.assets.arm64) && !('routes' in gh) && gh.notesByLocale.en, `${mode}: GitHub's update.json lets the app use GitHub URLs`);
     check(existsSync(join(served, 'gh', tag, patchName(VERSION))) && gh.patches.arm64[0].sha256 === dl.patches.arm64[0].sha256 && release.notes.includes('`*.dshdelta`'), `${mode}: GitHub has the patch too, and says what it is`);
     check(!existsSync(join(served, 'gh', tag, `dsh-go-${VERSION}-x64.apk`)) && existsSync(join(served, 'gh', tag, `dsh-go-${VERSION}-arm64.apk`))

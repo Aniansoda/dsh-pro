@@ -162,7 +162,7 @@ function mockGitHubFetcher(options: {
       }
       return Response.json(options.userBody ?? { id: 1001, login: 'octocat' }, { status });
     }
-    if (url === 'https://api.github.com/user/starred/ccch1mneyyy/dsh-go') {
+    if (url === 'https://api.github.com/user/starred/Aniansoda/dsh-pro') {
       if (options.starError) throw options.starError;
       const status = options.starStatus ?? 204;
       return new Response(status === 204 ? null : JSON.stringify({ message: 'status ' + status }), { status });
@@ -341,7 +341,7 @@ describe('whale-island-dna schema and deterministic derivation', () => {
 });
 
 describe('verifyGitHubStargazer', () => {
-  it('calls /user then /user/starred/ccch1mneyyy/dsh-go with Bearer token and manual redirects', async () => {
+  it('calls /user then /user/starred/Aniansoda/dsh-pro with Bearer token and manual redirects', async () => {
     const calls: { url: string; init?: RequestInit }[] = [];
     const fetcher = mockGitHubFetcher({
       userBody: { id: 88801, login: 'whale-keeper' },
@@ -353,7 +353,7 @@ describe('verifyGitHubStargazer', () => {
     expect(result).toEqual({ ok: true, githubId: 88801, handle: 'whale-keeper' });
     expect(calls.map((c) => c.url)).toEqual([
       'https://api.github.com/user',
-      'https://api.github.com/user/starred/ccch1mneyyy/dsh-go',
+      'https://api.github.com/user/starred/Aniansoda/dsh-pro',
     ]);
     for (const call of calls) {
       expect(call.init?.redirect).toBe('manual');

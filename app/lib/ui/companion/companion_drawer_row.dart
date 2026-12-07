@@ -17,6 +17,7 @@ import '../../companion/companion_residency.dart';
 import '../../companion/companion_state.dart';
 import '../../l10n/l10n.dart';
 import '../common/status_dot.dart';
+import '../fx/glass_companion.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
@@ -83,6 +84,16 @@ class CompanionDrawerRow extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Row(
                   children: [
+                    // 阿念: the drawn character, so her place on the list reads as
+                    // her even before a Live2D pack is imported.
+                    Padding(
+                      padding: const EdgeInsets.only(right: 10),
+                      child: GlassCompanionAvatar(
+                        size: 26,
+                        live: here,
+                        mood: here ? GlassCompanionMood.calm : GlassCompanionMood.thinking,
+                      ),
+                    ),
                     Expanded(
                       child: Text(
                         title,

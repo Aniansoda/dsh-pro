@@ -1,3 +1,3 @@
-package io.github.ccch1mneyyy.dsh_app.phone
+package com.aniansoda.dshpro.phone
 
 object PhoneGuest { fun launchArg(arg: String): String? = null }

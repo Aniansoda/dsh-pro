@@ -20,7 +20,7 @@
 ## 1. 全局架构与信任边界
 
 ```text
-┌─────────────────────────── 手机端 DSH Go App（Flutter + 原生通道）───────────────────────────┐
+┌─────────────────────────── 手机端 DSH Pro App（Flutter + 原生通道）───────────────────────────┐
 │                                                                                             │
 │  [私有内舱 Private Vault]                 ║  [外交甲板 Diplomatic Sandbox（物理隔离墙）]      │
 │  • CompanionMemoryStore (SQLite)          ║  • CompanionSocialCard（昵称/公开人设/彩蛋勋章） │
@@ -42,7 +42,7 @@
 
 ### 1.1 与 `Fei-Craft/DS-Bot` 的机制借鉴与差异对照
 
-| 维度 | `Fei-Craft/DS-Bot` 做法 | `DSH Go` 大飞鱼社交吸收与改造 |
+| 维度 | `Fei-Craft/DS-Bot` 做法 | `DSH Pro` 大飞鱼社交吸收与改造 |
 |---|---|---|
 | 身份与配对 | `link/`：端侧持久化 `X25519` 密钥对，二维码携带公钥与一次性配对码，配对码在加密握手内发送，Relay 不可见 | 复用 `packages/dsh_remote` 现成 `X25519KeyPair` + `Noise_IK_25519_ChaChaPoly_SHA256`，但新建独立存储槽 `companion_social_identity`，**绝不与远程控制电脑的凭据混用** |
 | 中继与防刷 | `link/server`：盲转发密文帧；内置 `MAX_SOCKETS_PER_ADDRESS`、`MAX_NEW_DEVICES_PER_HOUR`、`MAX_MB_PER_HOUR`、`DEVICE_TTL_DAYS` | 迁入 `services/share-worker` Durable Object，继承同款连接数、每小时新身份注册上限、单信箱体积上限（≤ 64 KiB）与 7 天自动过期清理 |
@@ -148,7 +148,7 @@
 
 - **勋章分层与唯一服务端防伪金章（`stargazerAttestation`）**：
   - 普通彩蛋勋章（`chimney_knocker` 等，来自 `app/lib/state/easter_egg_state.dart`）由客户端自签名声明，展示为趣味暗记；
-  - **「星海同行者（`stargazer`）」鎏金星章走服务端加密背书防伪**：客户端将已通过零权限 Device Flow 获取的 GitHub Token 与本机飞鱼公钥 `fishId` 发送至 `POST /api/ocean/v1/stargazer-attest`；`services/share-worker` 现场向 `api.github.com/user/starred/ccch1mneyyy/dsh-go` 核实 `204` 后，用 Worker 私钥签发不可伪造的 `stargazerAttestation` 凭据（服务端不落盘用户 Token）。对端 App 用内置的 Worker 公钥离线验签通过后，才会在海域声呐和飞鱼名片上渲染鎏金星轨特效与 `@githubLogin` 刻字，杜绝伪造数据包白嫖金章。
+  - **「星海同行者（`stargazer`）」鎏金星章走服务端加密背书防伪**：客户端将已通过零权限 Device Flow 获取的 GitHub Token 与本机飞鱼公钥 `fishId` 发送至 `POST /api/ocean/v1/stargazer-attest`；`services/share-worker` 现场向 `api.github.com/user/starred/Aniansoda/dsh-pro` 核实 `204` 后，用 Worker 私钥签发不可伪造的 `stargazerAttestation` 凭据（服务端不落盘用户 Token）。对端 App 用内置的 Worker 公钥离线验签通过后，才会在海域声呐和飞鱼名片上渲染鎏金星轨特效与 `@githubLogin` 刻字，杜绝伪造数据包白嫖金章。
 - **「外出礼服」审核机制**：用户编辑并保存《公开飞鱼名片》时，界面明确展示「对外可见预览卡」，所有未填入这张卡的本机记忆一律不参与社交。
 
 ### 4.2 扫码与深链结契流程
