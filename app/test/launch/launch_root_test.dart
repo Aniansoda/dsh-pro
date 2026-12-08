@@ -3,6 +3,7 @@
 // its state.
 
 import 'package:dsh_app/app.dart';
+import 'package:dsh_app/launch/glass_launch.dart';
 import 'package:dsh_app/launch/launch_state.dart';
 import 'package:dsh_app/launch/whale_motion.dart';
 import 'package:dsh_app/launch/startup_trace.dart';
@@ -121,7 +122,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(channel.marks, contains('ready'));
-    for (var t = 600; t < WhaleMotion.total.inMilliseconds + 700; t += 20) {
+    for (var t = 600; t < GlassLaunch.total.inMilliseconds + 700; t += 20) {
       await tester.pump(const Duration(milliseconds: 20));
     }
     expect(LaunchController.active.value, isNull);
@@ -243,7 +244,7 @@ void main() {
     await tester.pump();
     expect(channel.marks, contains('engine'));
     expect(c.phase, LaunchPhase.playing);
-    for (var t = 0; t < WhaleMotion.total.inMilliseconds + 400; t += 20) {
+    for (var t = 0; t < GlassLaunch.total.inMilliseconds + 400; t += 20) {
       await tester.pump(const Duration(milliseconds: 20));
     }
     await tester.pump();
@@ -269,7 +270,7 @@ void main() {
     // Providers settling at launch build the root again, mid-motion.
     await _rebuildRoot(tester);
     await _rebuildRoot(tester);
-    for (var t = 0; t < WhaleMotion.total.inMilliseconds + 700; t += 20) {
+    for (var t = 0; t < GlassLaunch.total.inMilliseconds + 700; t += 20) {
       await tester.pump(const Duration(milliseconds: 20));
     }
     expect(LaunchController.active.value, isNull);

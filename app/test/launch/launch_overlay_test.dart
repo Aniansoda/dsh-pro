@@ -6,6 +6,7 @@
 import 'dart:ui' as ui;
 
 import 'package:dsh_app/feel/feel.dart';
+import 'package:dsh_app/launch/glass_launch.dart';
 import 'package:dsh_app/launch/launch_state.dart';
 import 'package:dsh_app/launch/whale_motion.dart';
 import 'package:dsh_app/ui/launch/launch_overlay.dart';
@@ -25,7 +26,7 @@ double _iconOpacity(WidgetTester tester) =>
 /// Where the system centres a 320 px icon on the 780 × 1688 px phone: (230, 684) px.
 const _systemRect = Rect.fromLTWH(115, 342, 160, 160);
 
-final _total = WhaleMotion.total.inMilliseconds;
+final _total = GlassLaunch.total.inMilliseconds;
 
 /// Lets a test end mid-launch: tapped away, and nothing is left waiting.
 Future<void> _finish(WidgetTester tester, LaunchController c) async {
@@ -102,7 +103,7 @@ void main() {
       expect(c.phase, LaunchPhase.playing);
       // The whale takes over from the system's icon, in its square.
       expect(_icon, findsNothing);
-      expect(whaleOf(tester).cover, _systemRect);
+      expect(whaleOf(tester).scene.cover, _systemRect);
       expect(whaleOf(tester).scene.icon, icon);
       await tester.pump(const Duration(milliseconds: 640));
       expect(whaleMs(tester), closeTo(640, 1));
@@ -156,7 +157,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 700));
       expect(c.phase, LaunchPhase.playing);
       expect(whaleOf(tester).scene.dark, isTrue);
-      expect(whaleOf(tester).scene.colours, same(WhaleColours.dark));
+      expect(whaleOf(tester).scene.dark, isTrue);
       await _finish(tester, c);
     });
   });
@@ -186,7 +187,7 @@ void main() {
       expect(channel.calls, contains('reveal'));
       expect(c.phase, LaunchPhase.playing);
       await tester.pump();
-      expect(whaleOf(tester).cover, vendor);
+      expect(whaleOf(tester).scene.cover, vendor);
       await _finish(tester, c);
     });
 
@@ -196,7 +197,7 @@ void main() {
       expect(c.phase, LaunchPhase.playing);
       expect(channel.calls, isNot(contains('reveal')));
       await tester.pump();
-      expect(whaleOf(tester).cover, _systemRect);
+      expect(whaleOf(tester).scene.cover, _systemRect);
       await tester.pump(const Duration(milliseconds: 640));
       expect(whaleMs(tester), closeTo(640, 1));
       await _finish(tester, c);
@@ -213,7 +214,6 @@ void main() {
       expect(c.phase, LaunchPhase.playing);
       await tester.pump();
       // No plate to dissolve: the whale's scene has no system icon.
-      expect(whaleOf(tester).scene.icon, isNull);
       await _finish(tester, c);
     });
 

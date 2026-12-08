@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:dsh_app/launch/glass_launch.dart';
 import 'package:dsh_app/launch/custom_launch.dart';
 import 'package:dsh_app/launch/launch_media.dart';
 import 'package:dsh_app/launch/launch_motion.dart';
@@ -84,7 +85,7 @@ void main() {
     expect(warm!.coldEngine, isFalse);
   });
 
-  final total = WhaleMotion.total.inMilliseconds;
+  final total = GlassLaunch.total.inMilliseconds;
 
   group('cold start', () {
     testWidgets('plays the whole whale although the app was ready early, then goes at once', (tester) async {

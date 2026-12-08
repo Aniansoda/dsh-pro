@@ -24,6 +24,7 @@ import '../../../l10n/l10n.dart';
 import '../../../launch/custom_launch.dart';
 import '../../../launch/launch_import.dart';
 import '../../../launch/launch_media.dart';
+import '../../../launch/glass_launch.dart';
 import '../../../launch/launch_motion.dart';
 import '../../../state/launch_screen_state.dart';
 import '../../common/brief_notice.dart';
@@ -32,7 +33,6 @@ import '../../common/pressable.dart';
 import '../../launch/launch_editor_page.dart';
 import '../../launch/launch_overlay.dart';
 import '../../launch/launch_preview_page.dart';
-import '../../launch/whale_painter.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../settings_widgets.dart';
@@ -359,36 +359,24 @@ class _DefaultMini extends StatefulWidget {
 }
 
 class _DefaultMiniState extends State<_DefaultMini> {
-  WhaleScene? _scene;
-
-  @override
-  void dispose() {
-    _scene?.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-    if (_scene?.dark != dark) {
-      _scene?.dispose();
-      _scene = WhaleScene(dark: dark, text: Theme.of(context).textTheme.bodyMedium);
-    }
+    // 重构版启动动画的最后一帧：预览就画它，不进时间线（和真实启动的终点一致）。
     return _Screen(
-      child: ColoredBox(
-        color: dark ? LaunchColors.nightTop : LaunchColors.mistTop,
-        child: LayoutBuilder(
-          builder: (context, constraints) => CustomPaint(
-            size: constraints.biggest,
-            painter: WhalePainter(
-              scene: _scene!,
+      child: LayoutBuilder(
+        builder: (context, constraints) => CustomPaint(
+          size: constraints.biggest,
+          painter: GlassLaunchPainter(
+            scene: GlassLaunchScene(
+              dark: dark,
               cover: Rect.fromCenter(
                 center: constraints.biggest.center(Offset.zero),
                 width: LaunchMotion.iconSize,
                 height: LaunchMotion.iconSize,
               ),
-              progress: const AlwaysStoppedAnimation(1),
             ),
+            progress: 1,
           ),
         ),
       ),
