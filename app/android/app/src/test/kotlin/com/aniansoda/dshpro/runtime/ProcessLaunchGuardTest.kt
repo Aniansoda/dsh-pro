@@ -110,6 +110,8 @@ class ProcessLaunchGuardTest {
     )
     private val cLanguages = setOf("c", "cc", "cpp", "cxx", "h", "hpp")
     private val nativeLanguages = cLanguages + setOf("kt", "java")
+    private val rootShellOwner =
+        "app/android/app/src/main/kotlin/com/aniansoda/dshpro/phone/shell/ShellRootBackend.kt"
     private val diagnosticJavaOwner = "app/android/app/src/main/kotlin/com/aniansoda/dshpro/diagnostics/SystemImeLogcat.kt"
     private val updateJavaOwner = "app/android/app/src/main/kotlin/com/aniansoda/dshpro/update/privileged/SelfUpdateInstallerService.kt"
     private val allowedNative = setOf(
@@ -119,6 +121,9 @@ class ProcessLaunchGuardTest {
         "app/android/app/src/main/kotlin/com/aniansoda/dshpro/phone/background/RootProcess.kt",
         // Explicitly authorized Android Shell: Java-owned helper and its bounded child shell.
         "app/android/app/src/main/kotlin/com/aniansoda/dshpro/phone/shell/AndroidShellProcess.kt",
+        // The root channel of the same shell: `su -c <fixed helper command>`, plus the one
+        // fixed `command -v su` probe. Constrained by shellRootOwnerOnlyLaunchesSuWithAFixedHelper.
+        "app/android/app/src/main/kotlin/com/aniansoda/dshpro/phone/shell/ShellRootBackend.kt",
         // The bounded privileged logcat reader also uses Java's fd-closing launcher.
         // The test below restricts this owner to one fixed-command ProcessBuilder.
         diagnosticJavaOwner,
@@ -241,6 +246,19 @@ class ProcessLaunchGuardTest {
         }
         assertEquals("New launch sites may inherit API 26 configuration fds; use a reviewed Java owner.\n" +
             violations.joinToString("\n"), emptyList<String>(), violations)
+    }
+
+    @Test fun shellRootOwnerOnlyLaunchesSuWithAFixedHelper() {
+        val source = File(repository(), rootShellOwner).readText()
+        val calls = nativeCalls(source, "kt")
+        // Two launch sites: the `command -v su` probe, and the helper started through su.
+        assertEquals(listOf("ProcessBuilder", "ProcessBuilder"), calls.map { it.text })
+        assertTrue(source.contains("command -v su"))
+        assertTrue(source.contains("/system/bin/app_process /system/bin "))
+        assertTrue(source.contains("AndroidShellMain::class.java.name"))
+        // Nothing else may be started from here: no Runtime.exec, no shell -c of its own.
+        assertFalse(source.contains("Runtime.getRuntime"))
+        assertFalse(source.contains("exec("))
     }
 
     @Test fun diagnosticOwnerHasOnlyTheFixedJavaLogcatLaunch() {
