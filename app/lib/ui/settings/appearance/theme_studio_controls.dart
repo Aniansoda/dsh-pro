@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -246,8 +247,7 @@ class StudioSwitch extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
-          Switch.adaptive(
-            value: value,
+          IosSwitch(value: value,
             onChanged: feelToggle(onChanged),
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),

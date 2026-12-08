@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -74,8 +75,7 @@ class IosPetPipSection extends ConsumerWidget {
           icon: AppIcons.pet,
           title: l10n.iosPetPipTitle,
           subtitle: line,
-          trailing: Switch.adaptive(
-            value: s.enabled,
+          trailing: IosSwitch(value: s.enabled,
             onChanged: feelToggle((on) => unawaited(overlay.iosSetEnabled(on))),
           ),
         ),
@@ -107,8 +107,7 @@ class IosPetPipSection extends ConsumerWidget {
               icon: AppIcons.keepAlive,
               title: l10n.iosPetPipAlways,
               onTap: () => unawaited(overlay.iosSetAlwaysShow(!s.alwaysShow)),
-              trailing: Switch.adaptive(
-                value: s.alwaysShow,
+              trailing: IosSwitch(value: s.alwaysShow,
                 onChanged: feelToggle((on) => unawaited(overlay.iosSetAlwaysShow(on))),
               ),
             ),

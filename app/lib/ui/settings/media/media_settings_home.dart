@@ -14,6 +14,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -199,8 +200,7 @@ class MediaSettingsHome extends ConsumerWidget {
       return EngineFieldRow(
         title: mediaServiceTitle(service, presets, english: AppLocale.isEnglish),
         subtitle: keySet ? summary : '$summary · ${l10n.mediaSettingsKeyMissing}',
-        trailing: Switch.adaptive(
-          value: service.enabled,
+        trailing: IosSwitch(value: service.enabled,
           onChanged: feelToggle(
             editable
                 ? (on) => unawaited(mediaWriteService(editor, servicesField, services, service.copyWith(enabled: on)))

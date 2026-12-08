@@ -14,6 +14,7 @@ import 'schema_collapsed_groups.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import 'sequence_field.dart';
 
@@ -244,7 +245,7 @@ class SchemaFieldView extends ConsumerWidget {
             badge: badge,
             enabled: enabled,
             onTap: change == null ? null : () => change(!on),
-            trailing: Switch.adaptive(value: on, onChanged: change),
+            trailing: IosSwitch(value: on, onChanged: change),
           ),
         );
 

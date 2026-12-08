@@ -3,6 +3,7 @@
 // See THIRD_PARTY_NOTICES.md.
 
 import 'package:flutter/material.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../common/app_sheet.dart';
@@ -271,7 +272,7 @@ class SettingsSwitchTile extends StatelessWidget {
         tint: tint,
         tinted: tinted,
         onTap: onChanged == null ? null : () => change(!value),
-        trailing: Switch.adaptive(value: value, onChanged: onChanged == null ? null : change),
+        trailing: IosSwitch(value: value, onChanged: onChanged == null ? null : change),
       ),
     );
   }

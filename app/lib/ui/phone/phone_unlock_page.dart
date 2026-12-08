@@ -24,6 +24,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -225,7 +226,7 @@ class _UnlockRow extends StatelessWidget {
                 dimension: 22,
                 child: CircularProgressIndicator(strokeWidth: 2, strokeCap: StrokeCap.round),
               )
-            : Switch.adaptive(value: on, onChanged: feelToggle(change)),
+            : IosSwitch(value: on, onChanged: feelToggle(change)),
       ),
     );
   }

@@ -13,6 +13,7 @@ import 'numeric_edit_math.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/engine_settings_state.dart';
@@ -1544,8 +1545,7 @@ class _ObjectItemPageState extends State<_ObjectItemPage> {
           padding: EdgeInsets.zero,
           child: EngineFieldRow(
             title: label,
-            trailing: Switch.adaptive(
-              value: _draft[key] == true || (_draft[key] == null && node.effective.meta.defaultValue == true),
+            trailing: IosSwitch(value: _draft[key] == true || (_draft[key] == null && node.effective.meta.defaultValue == true),
               onChanged: feelToggle((v) => setState(() => _draft = {..._draft, key: v})),
             ),
           ),

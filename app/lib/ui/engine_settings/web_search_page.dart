@@ -8,6 +8,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -115,7 +116,7 @@ class _ApiSwitch extends ConsumerWidget {
                 toggle(!api);
               }
             : null,
-        trailing: Switch.adaptive(value: api, onChanged: feelToggle(enabled ? toggle : null)),
+        trailing: IosSwitch(value: api, onChanged: feelToggle(enabled ? toggle : null)),
       ),
     );
   }

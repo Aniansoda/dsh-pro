@@ -361,16 +361,23 @@ ThemeData _build(
       collapsedIconColor: scheme.onSurfaceVariant,
     ),
 
+    // iOS 的 alert：270pt 宽、14 圆角、17pt 半粗标题（居中）、13pt 正文。
+    // 自定义对话框里如果有自己的标题样式，会覆盖这里的值。
     dialogTheme: DialogThemeData(
-      // Material's 560 cap: a confirm keeps its shape on a tablet.
-      constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
+      constraints: const BoxConstraints(minWidth: 270, maxWidth: 320),
       elevation: 0,
       backgroundColor: popupFill,
       surfaceTintColor: Colors.transparent,
       barrierColor: surfaces.scrim,
-      shape: AppShape.outlined(hairline, radius: rXl, width: borderW),
-      titleTextStyle: textTheme.headlineSmall,
-      contentTextStyle: textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      titleTextStyle: textTheme.titleMedium?.copyWith(
+        fontSize: 17,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+        color: scheme.onSurface,
+      ),
+      contentTextStyle: textTheme.bodyMedium?.copyWith(fontSize: 13, height: 1.35, color: scheme.onSurfaceVariant),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
     ),
 
     // 默认弹层是不透明的;要玻璃弹层用 common/app_sheet.dart 的

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -229,8 +230,7 @@ class BundleTile extends ConsumerWidget {
         },
       );
     } else if (switchable || readOnly && (bundle.installed || bundle.optional)) {
-      trailing = Switch.adaptive(
-        value: bundle.enabled,
+      trailing = IosSwitch(value: bundle.enabled,
         onChanged: feelToggle(
           readOnly
               ? null

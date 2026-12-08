@@ -10,6 +10,7 @@ import 'dart:async';
 import 'package:dsh_client/dsh_client.dart' show ModelCatalog;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -187,7 +188,7 @@ class _SubagentSettingsPageState extends ConsumerState<SubagentSettingsPage> {
         badge: layer == FieldLayer.user && canWrite ? modifiedBadge : null,
         enabled: canWrite && !saving,
         onTap: change == null ? null : () => change(!on),
-        trailing: Switch.adaptive(value: on, onChanged: change),
+        trailing: IosSwitch(value: on, onChanged: change),
       ),
     );
     final sections = <SchemaFormSection>[

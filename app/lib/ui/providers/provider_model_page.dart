@@ -12,6 +12,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -525,7 +526,7 @@ class FieldSwitch extends StatelessWidget {
     offset: const Offset(trackInset, 0),
     child: SwitchTheme(
       data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-      child: Switch.adaptive(value: value, onChanged: feelToggle(onChanged)),
+      child: IosSwitch(value: value, onChanged: feelToggle(onChanged)),
     ),
   );
 }

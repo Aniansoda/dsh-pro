@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -654,8 +655,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
         subtitle: l10n.phoneIosReturnHint,
         subtitleMaxLines: 3,
         onTap: () => unawaited(_setReturn(!returnAfterDone)),
-        trailing: Switch.adaptive(
-          value: returnAfterDone,
+        trailing: IosSwitch(value: returnAfterDone,
           onChanged: feelToggle((value) => unawaited(_setReturn(value))),
         ),
       ),
@@ -676,8 +676,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 ? l10n.phoneControlReady
                 : l10n.phoneIosNeedsSetup,
           ),
-          trailing: Switch.adaptive(
-            value: status.enabled,
+          trailing: IosSwitch(value: status.enabled,
             onChanged: feelToggle(state.loaded ? (value) => unawaited(setEnabled(value)) : null),
           ),
         ),
@@ -845,8 +844,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneAutoCollapse,
             subtitle: context.l10n.phoneAutoCollapseHint,
             onTap: () => unawaited(_setAutoCollapse(!overlay.autoCollapse)),
-            trailing: Switch.adaptive(
-              value: overlay.autoCollapse,
+            trailing: IosSwitch(value: overlay.autoCollapse,
               onChanged: feelToggle((v) => unawaited(_setAutoCollapse(v))),
             ),
           ),
@@ -857,8 +855,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneEdgeGlow,
             subtitle: context.l10n.phoneEdgeGlowHint,
             onTap: () => unawaited(_setEdgeGlow(!overlay.edgeGlow)),
-            trailing: Switch.adaptive(
-              value: overlay.edgeGlow,
+            trailing: IosSwitch(value: overlay.edgeGlow,
               onChanged: feelToggle((v) => unawaited(_setEdgeGlow(v))),
             ),
           ),
@@ -874,8 +871,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
                 : context.l10n.phoneSystemIslandHint,
             subtitleMaxLines: 3,
             onTap: island.vendor ? () => unawaited(_setSystemIsland(!overlay.systemIsland)) : null,
-            trailing: Switch.adaptive(
-              value: islandOn,
+            trailing: IosSwitch(value: islandOn,
               onChanged: feelToggle(island.vendor ? (v) => unawaited(_setSystemIsland(v)) : null),
             ),
           ),
@@ -886,7 +882,7 @@ class _PhoneControlScreenState extends ConsumerState<PhoneControlScreen> {
             spot: Spots.phoneReturn,
             subtitle: context.l10n.phoneReturnAfterDoneHint,
             onTap: () => unawaited(_setReturn(!returnAfterDone)),
-            trailing: Switch.adaptive(value: returnAfterDone, onChanged: feelToggle((v) => unawaited(_setReturn(v)))),
+            trailing: IosSwitch(value: returnAfterDone, onChanged: feelToggle((v) => unawaited(_setReturn(v)))),
           ),
         ),
       ],

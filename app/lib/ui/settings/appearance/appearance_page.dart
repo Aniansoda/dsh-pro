@@ -10,6 +10,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -817,7 +818,7 @@ class _WallpaperRow extends ConsumerWidget {
         title: l10n.pluginsFollowWallpaper,
         value: AccentDot(color: seed),
         onTap: () => set(!on),
-        trailing: Switch.adaptive(value: on, onChanged: feelToggle(set)),
+        trailing: IosSwitch(value: on, onChanged: feelToggle(set)),
       ),
     );
   }

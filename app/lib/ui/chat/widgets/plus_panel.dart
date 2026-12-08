@@ -19,6 +19,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -333,7 +334,7 @@ class _PlanModeRowState extends ConsumerState<PlanModeRow> {
         icon: widget.icon,
         title: context.l10n.hubSessionPlanMode,
         onTap: _busy ? null : () => unawaited(_togglePlan(!plan)),
-        trailing: Switch.adaptive(value: plan, onChanged: _busy ? null : (v) => unawaited(_togglePlan(v))),
+        trailing: IosSwitch(value: plan, onChanged: _busy ? null : (v) => unawaited(_togglePlan(v))),
       ),
     );
   }

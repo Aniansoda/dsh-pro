@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -201,7 +202,7 @@ class _PermissionPageState extends ConsumerState<PermissionPage> {
                 Feel.toggle(!phoneFiles);
                 unawaited(_onPhoneFiles(!phoneFiles));
               },
-              trailing: Switch.adaptive(value: phoneFiles, onChanged: feelToggle((v) => unawaited(_onPhoneFiles(v)))),
+              trailing: IosSwitch(value: phoneFiles, onChanged: feelToggle((v) => unawaited(_onPhoneFiles(v)))),
             ),
           ),
         // The control itself stays on 手机操控: this opens it at that row.

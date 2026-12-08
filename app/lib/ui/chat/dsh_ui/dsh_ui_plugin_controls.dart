@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -953,7 +954,7 @@ class _PluginToggleState extends State<_PluginToggle> {
     final label = Text(widget.label, style: theme.textTheme.bodyLarge?.copyWith(color: colors.onSurface));
     // The row and its switch alike: the toggle felt either way.
     final change = feelToggle(widget.onChanged);
-    final toggle = Switch.adaptive(
+    final toggle = IosSwitch(
       key: const ValueKey('plugin-toggle-switch'),
       value: widget.value,
       onChanged: change,

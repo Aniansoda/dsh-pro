@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../common/ios_switch.dart';
 
 import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
@@ -174,8 +175,7 @@ class _MediaServiceDetailBody extends ConsumerWidget {
       child: EngineFieldRow(
         title: l10n.engineFieldEnabled,
         subtitle: l10n.mediaSettingsEnabledHint,
-        trailing: Switch.adaptive(
-          value: service.enabled,
+        trailing: IosSwitch(value: service.enabled,
           onChanged: feelToggle(editable ? (on) => unawaited(save(service.copyWith(enabled: on))) : null),
         ),
       ),
@@ -204,8 +204,7 @@ class _MediaServiceDetailBody extends ConsumerWidget {
         child: EngineFieldRow(
           title: title,
           subtitle: note,
-          trailing: Switch.adaptive(
-            value: on,
+          trailing: IosSwitch(value: on,
             onChanged: feelToggle(
               editable && !last ? (value) => unawaited(save(service.withModel(id, on: value))) : null,
             ),

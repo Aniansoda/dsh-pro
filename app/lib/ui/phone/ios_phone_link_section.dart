@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../common/ios_switch.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
@@ -169,8 +170,7 @@ class PhoneLinkSection extends ConsumerWidget {
           done: status.enabled,
           title: l10n.iosPhoneLinkStepEnable,
           subtitle: enableLine,
-          trailing: Switch.adaptive(
-            value: status.enabled,
+          trailing: IosSwitch(value: status.enabled,
             // Off always works; on needs a record (the native side asks first).
             onChanged: feelToggle(
               busy || (!status.enabled && !paired)
@@ -257,8 +257,7 @@ class PhoneLinkExtrasSection extends ConsumerWidget {
           title: l10n.iosPhoneLinkXctest,
           subtitle: xctestFailure ?? l10n.iosPhoneLinkXctestHint,
           subtitleMaxLines: 4,
-          trailing: Switch.adaptive(
-            value: status.xctestEnabled,
+          trailing: IosSwitch(value: status.xctestEnabled,
             onChanged: feelToggle(
               busy ? null : (on) => unawaited(link.run(on ? PhoneLinkStep.xctestOn : PhoneLinkStep.xctestOff)),
             ),
