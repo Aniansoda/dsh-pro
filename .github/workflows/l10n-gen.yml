@@ -1,0 +1,54 @@
+# Regenerates app/lib/l10n/gen from app/lib/l10n/parts/*.arb with the exact
+# Flutter the build uses, and hands the result back as an artifact.
+#
+# Why this exists: `ci.yml` fails when the committed generated files differ from
+# what `flutter gen-l10n` produces ("不手改生成物"). A machine without the pinned
+# Flutter cannot produce them, so this job does it and the result is committed.
+# Run it after editing any `*.arb`:
+#
+#   1. Actions → L10n → Run workflow
+#   2. download the `l10n-gen` artifact, replace `app/lib/l10n/gen/`
+#   3. commit
+name: L10n
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app/lib/l10n/parts/**'
+      - 'app/l10n.yaml'
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.47.7
+
+jobs:
+  gen:
+    name: Regenerate lib/l10n/gen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Generate
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter pub get
+          flutter gen-l10n
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l10n-gen
+          path: app/lib/l10n/gen
+          if-no-files-found: error
