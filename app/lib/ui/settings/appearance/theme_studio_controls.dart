@@ -247,10 +247,7 @@ class StudioSwitch extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: Theme.of(context).textTheme.bodyMedium)),
-          IosSwitch(value: value,
-            onChanged: feelToggle(onChanged),
-            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
+          IosSwitch(value: value, onChanged: feelToggle(onChanged)),
         ],
       ),
     ),
