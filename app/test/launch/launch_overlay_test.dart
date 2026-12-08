@@ -101,10 +101,9 @@ void main() {
       expect(rectOf(tester, _icon), _systemRect);
       await tester.pump();
       expect(c.phase, LaunchPhase.playing);
-      // The whale takes over from the system's icon, in its square.
+      // 重构版：玻璃水滴在系统图标那一格里聚拢，不沿用系统那张位图。
       expect(_icon, findsNothing);
       expect(whaleOf(tester).scene.cover, _systemRect);
-      expect(whaleOf(tester).scene.icon, icon);
       await tester.pump(const Duration(milliseconds: 640));
       expect(whaleMs(tester), closeTo(640, 1));
       await _finish(tester, c);

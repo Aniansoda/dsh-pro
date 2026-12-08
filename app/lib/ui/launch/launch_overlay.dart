@@ -314,9 +314,14 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                       LaunchBackground(snapshot: snapshot),
                       if (scene != null)
                         RepaintBoundary(
-                          child: CustomPaint(
-                            key: LaunchOverlay.whaleKey,
-                            painter: GlassLaunchPainter(scene: scene, progress: _play),
+                          // Rebuilt every tick: the painter reads a plain double, so the
+                          // timeline is read where it actually is when the frame is drawn.
+                          child: AnimatedBuilder(
+                            animation: _play,
+                            builder: (context, _) => CustomPaint(
+                              key: LaunchOverlay.whaleKey,
+                              painter: GlassLaunchPainter(scene: scene, progress: _play.value),
+                            ),
                           ),
                         )
                       else
