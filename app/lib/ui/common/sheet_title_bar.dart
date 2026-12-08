@@ -43,7 +43,8 @@ class SheetTitleBar extends StatelessWidget {
     final canGoBack = sheet?.canPop ?? false;
     final close = SheetDismissScope.of(context) == SheetDismissal.button;
     final trailing = close || actions.isNotEmpty;
-    final style = theme.textTheme.titleLarge;
+    // iOS 弹层的标题:17pt semibold 居中偏左,和系统 sheet 一致(不再是 22pt 大标题)。
+    final style = theme.textTheme.titleLarge?.copyWith(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -0.2);
     final wraps = maxLines != 1;
     // Wrapping: the first line's centre and the keys' centre on one level.
     var titleTop = 0.0;

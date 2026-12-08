@@ -290,10 +290,20 @@ class _AppPageState extends State<AppPage> {
                     widthFactor: 1,
                     child:
                         widget.leading ??
-                        GlassIconButton(
-                          icon: AppIcons.back,
-                          tooltip: l10n.commonBack,
-                          onPressed: () => Navigator.of(context).maybePop(),
+                        // iOS 导航栏的返回键就是一枚裸 chevron（系统蓝、无底），
+                        // 44dp 点击区仍然保留。
+                        SizedBox(
+                          width: 44,
+                          height: 44,
+                          child: IconButton(
+                            key: const ValueKey('ios-back'),
+                            padding: EdgeInsets.zero,
+                            iconSize: 28,
+                            tooltip: l10n.commonBack,
+                            color: theme.colorScheme.primary,
+                            icon: const Icon(Icons.chevron_left),
+                            onPressed: () => Navigator.of(context).maybePop(),
+                          ),
                         ),
                   ),
                   middle: ValueListenableBuilder<double>(
@@ -312,13 +322,34 @@ class _AppPageState extends State<AppPage> {
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium,
+                        // iOS: 17pt semibold, 居中。
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.2,
+                        ),
                       ),
                     ),
                   ),
                   trailing: widget.actions.isEmpty
                       ? const SizedBox(width: 44)
                       : Row(mainAxisSize: MainAxisSize.min, spacing: 8, children: widget.actions),
+                ),
+              ),
+            ),
+          ),
+          // 内容滚到栏下之后，栏底浮出一条 0.5dp 的分隔线。
+          Positioned(
+            left: 0,
+            right: 0,
+            top: padding.top + barHeight - 0.5,
+            height: 0.5,
+            child: IgnorePointer(
+              child: ValueListenableBuilder<double>(
+                valueListenable: _offset,
+                builder: (context, offset, _) => Opacity(
+                  opacity: (offset / 24).clamp(0.0, 1.0),
+                  child: ColoredBox(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.9)),
                 ),
               ),
             ),
