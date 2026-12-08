@@ -38,6 +38,9 @@ concurrency:
 env:
   FLUTTER_VERSION: 3.47.7
   TZ: Asia/Shanghai
+  # Cloud runners reach the official Maven repositories; the Chinese mirror in
+  # settings.gradle.kts answers 502 from outside the region.
+  DSH_MAVEN_MIRRORS: '0'
 
 jobs:
   apk:
@@ -107,6 +110,17 @@ jobs:
           test -d "$ANDROID_HOME/ndk/$ndk" || { echo "NDK $ndk did not install"; exit 1; }
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
           echo "ANDROID_NDK=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+
+      # Warm Gradle caches: without them every run re-downloads the whole
+      # dependency graph, and Maven Central answers 429 to a cold burst.
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/pubspec.lock', 'app/android/**/*.gradle.kts', 'app/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
 
       - name: Flutter dependencies
         working-directory: app
