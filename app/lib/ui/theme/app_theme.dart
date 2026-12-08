@@ -420,13 +420,15 @@ ThemeData _build(
       year2023: false,
     ),
 
+    // iOS 的菜单:13 圆角、无描边、靠阴影浮起来,行高 44,字号 17。
     popupMenuTheme: PopupMenuThemeData(
       color: popupFill,
       surfaceTintColor: Colors.transparent,
-      elevation: 2,
-      shadowColor: scheme.shadow.withValues(alpha: 0.5),
-      shape: AppShape.outlined(hairline, radius: rMd, width: borderW),
-      textStyle: textTheme.bodyMedium,
+      elevation: 8,
+      shadowColor: scheme.shadow.withValues(alpha: 0.28),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+      textStyle: textTheme.bodyLarge?.copyWith(fontSize: 17, letterSpacing: -0.2),
+      labelTextStyle: WidgetStatePropertyAll(textTheme.bodyLarge?.copyWith(fontSize: 17, letterSpacing: -0.2)),
     ),
 
     menuTheme: MenuThemeData(
