@@ -320,6 +320,27 @@ class SheetHeader extends StatelessWidget {
 
 /// 弹层内的分组:一块 card 玻璃,组内项之间 2px 间隙,不画分隔线
 /// (靠留白与材质分组)。
+/// The hairline between two rows of one grouped card (iOS inset grouped):
+/// 0.5dp, starting [inset] from the card's leading edge.
+class SheetGroupDivider extends StatelessWidget {
+  const SheetGroupDivider({super.key, this.inset = 16});
+
+  final double inset;
+
+  @override
+  Widget build(BuildContext context) {
+    // The theme's own outline variant is the separator colour (iOS: #C6C6C8 /
+    // #38383A); a hairline is half a pixel so the row still reads as one block.
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: inset),
+      child: SizedBox(
+        height: 0.5,
+        child: ColoredBox(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.9)),
+      ),
+    );
+  }
+}
+
 class SheetGroup extends StatelessWidget {
   const SheetGroup({super.key, required this.children, this.title, this.margin});
 
@@ -359,14 +380,16 @@ class SheetGroup extends StatelessWidget {
               type: MaterialType.transparency,
               clipBehavior: Clip.antiAlias,
               shape: shape,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final (index, child) in children.indexed) ...[if (index > 0) const SizedBox(height: 2), child],
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // iOS 的分组列表:行与行之间是一条 0.5dp 的发丝线,从行内 16dp 处起、
+                  // 到卡片右边缘止(左侧留给图标,和系统设置页一样),不是 2dp 的空隙。
+                  for (final (index, child) in children.indexed) ...[
+                    if (index > 0) const SheetGroupDivider(),
+                    child,
                   ],
-                ),
+                ],
               ),
             ),
           ),
