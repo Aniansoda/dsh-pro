@@ -1,8 +1,7 @@
-// 全部功能: every official DSH Web feature with a way in — the app's own page
-// or the official page inside the app — as a hub of two-column cards in the
-// accent; the nine headline features carry their tile in the user's style.
-// It holds what you go to do now; settings live in 设置, and the last group
-// is a few shortcuts there plus 全部设置 (settings search over the hub).
+// 全部功能 (redrawn): one grouped list of every way in — the app's own page, a
+// sheet, or the official page inside the app. iOS idiom: a section title, one
+// row per feature (icon, name, one line of what it does, ›), a footnote under
+// the group, and 全部设置 as the last row of the settings group.
 
 import 'dart:async';
 
@@ -14,9 +13,9 @@ import '../../state/bots_state.dart';
 import '../../state/sessions_state.dart';
 import '../common/app_sheet.dart' show groupTitleStyle;
 import '../common/feature_tile.dart';
-import '../common/list_page_row.dart';
 import '../common/overview_card.dart';
 import '../common/tile_grid.dart';
+import '../common/list_page_row.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
@@ -25,6 +24,7 @@ import '../web/web_target.dart';
 import '../plugins/seats/seat_probe.dart';
 import '../settings/search/settings_search_page.dart';
 import '../settings/settings_screen.dart';
+import '../settings/settings_widgets.dart';
 import 'feature_catalog.dart';
 import 'feature_widgets.dart';
 
@@ -71,48 +71,45 @@ class AllFeaturesPage extends ConsumerWidget {
     }
 
     final List<FeatureSection> all = sections ?? ref.watch(featureSectionsProvider);
+    // 逐页重画（iOS 原生版）：这一页原来是两列彩色卡片，现在是 iOS 设置式的
+    // 分组列表——每组一个标题、组内一行一个功能（图标、标题、一句说明、›），
+    // 组下是脚注。要找某个功能，从上到下扫一列字比扫一屏卡片快。
     final page = AppPage.list(
       title: l10n.catalogAllFeatures,
       subtitle: Text(l10n.catalogAllFeaturesSubtitle),
       children: [
         _ConversationCard(sessionId: sessionId, title: (title?.trim().isNotEmpty ?? false) ? title!.trim() : null),
-        for (final section in all) ...[
-          FeatureGroupLabel(section.title),
-          TileGrid(
+        for (final section in all)
+          SettingsSection(
+            title: section.title,
+            footer: section.note == null ? null : Text(section.note!),
             children: [
               for (final item in section.items)
-                FeatureTileFor(
-                  item: item,
-                  enabled: !item.needsSession || sessionId != null,
-                  onOpen: () => open(item),
-                  onOpenWeb: item.hasNative && item.web != null ? () => openWeb(item) : null,
+                ListPageRow(
+                  key: ValueKey('feature-${item.id}'),
+                  icon: item.icon,
+                  title: item.title,
+                  subtitle: item.summary,
+                  subtitleMaxLines: 2,
+                  onTap: item.needsSession && sessionId == null ? null : () => open(item),
+                  trailing: item.needsSession && sessionId == null
+                      ? Text(
+                          Localizations.localeOf(context).languageCode == 'zh' ? '需要先开会话' : 'Needs a conversation',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: DshColors.of(context).textTertiary,
+                          ),
+                        )
+                      : null,
+                ),
+              if (section.id == settingsFeatureSection)
+                ListPageRow(
+                  key: const ValueKey('all-settings'),
+                  icon: AppIcons.search,
+                  title: l10n.catalogAllSettings,
+                  onTap: () => openAllSettings(context),
                 ),
             ],
           ),
-          if (section.id == settingsFeatureSection)
-            Padding(
-              // The grid's 16 gutters and 12 between cards.
-              padding: const EdgeInsets.only(top: 12),
-              child: ListPageCard(
-                children: [
-                  ListPageRow(
-                    key: const ValueKey('all-settings'),
-                    icon: AppIcons.search,
-                    title: l10n.catalogAllSettings,
-                    onTap: () => openAllSettings(context),
-                  ),
-                ],
-              ),
-            ),
-          if (section.note case final note?)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 10, 24, 0),
-              child: Text(
-                note,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
-              ),
-            ),
-        ],
       ],
     );
     // Reads which plugins sit where when the engine hasn't said yet; outside

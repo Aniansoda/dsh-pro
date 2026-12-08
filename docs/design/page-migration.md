@@ -98,7 +98,7 @@
 
 ## features
 - [ ] `features/agent_presets_page.dart` — AgentPresetsPage, _PresetDocumentPage
-- [ ] `features/all_features_page.dart` — AllFeaturesPage
+- [x] `features/all_features_page.dart` — AllFeaturesPage
 - [ ] `features/jobs_page.dart` — JobOutputPage, JobsPage
 - [ ] `features/permission_page.dart` — PermissionPage
 - [ ] `features/phone_skill_use.dart` — PhoneSkillReplayDialog
