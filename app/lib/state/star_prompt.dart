@@ -234,6 +234,27 @@ class StarPromptController extends Notifier<StarPromptRecord> {
   Duration? _since;
   Timer? _tick;
 
+  /// Whether someone is actually watching for the prompt (the home shell's host).
+  /// Nothing ticks on its own: an app opened by a test, a preview or a screenshot
+  /// must not leave a timer behind, and an app nobody is looking at must not count.
+  bool _wanted = false;
+
+  /// The host mounted: start counting time in front (and stop it in [stopCounting]).
+  void beginCounting() {
+    if (!ref.read(starPromptGateProvider)) return;
+    _wanted = true;
+    _front(_inFront(WidgetsBinding.instance.lifecycleState));
+  }
+
+  /// The host went away: the time so far goes into the record and the timer stops.
+  void stopCounting() {
+    if (!_wanted) return;
+    _wanted = false;
+    _note();
+    _tick?.cancel();
+    _tick = null;
+  }
+
   Duration get _now => ref.read(starPromptClockProvider)();
 
   @override
@@ -279,7 +300,7 @@ class StarPromptController extends Notifier<StarPromptRecord> {
   static bool _inFront(AppLifecycleState? state) => state == null || state == AppLifecycleState.resumed;
 
   void _front(bool front) {
-    if (front) {
+    if (front && _wanted) {
       _since ??= _now;
       _tick ??= Timer.periodic(StarPromptRules.tick, (_) => _note());
     } else {

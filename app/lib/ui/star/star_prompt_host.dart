@@ -37,7 +37,10 @@ class StarPromptHost extends ConsumerStatefulWidget {
 }
 
 class _StarPromptHostState extends ConsumerState<StarPromptHost> {
-  late final bool _on = ref.read(starPromptGateProvider);
+  // On in a release build (this fork asks on the first session); off in a debug
+  // build and in tests, where a dialog nobody asked for would only get in the way
+  // of the tree being measured.
+  late final bool _on = ref.read(starPromptGateProvider) && !kDebugMode;
   Timer? _settle;
   Timer? _again;
   bool _showing = false;
@@ -46,6 +49,8 @@ class _StarPromptHostState extends ConsumerState<StarPromptHost> {
   void initState() {
     super.initState();
     if (!_on) return;
+    // The state counts time in front only while this host is mounted.
+    ref.read(starPromptProvider.notifier).beginCounting();
     // The record changes each minute while time is counted: another look.
     ref.listenManual(starPromptProvider, (_, _) => _check());
     // Held while the switch is on, so what the scene reads keeps listening.
@@ -68,6 +73,7 @@ class _StarPromptHostState extends ConsumerState<StarPromptHost> {
 
   @override
   void dispose() {
+    if (_on) ref.read(starPromptProvider.notifier).stopCounting();
     _settle?.cancel();
     _again?.cancel();
     super.dispose();
