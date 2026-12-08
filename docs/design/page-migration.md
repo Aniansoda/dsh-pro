@@ -139,7 +139,7 @@
 - [ ] `onboarding/local_install.dart` — LocalInstallPage
 - [ ] `onboarding/runtime_setup_page.dart` — RuntimeSetupPage
 - [ ] `onboarding/setup_progress.dart` — _SetupStatusSheet
-- [ ] `onboarding/welcome_page.dart` — WelcomePage
+- [x] `onboarding/welcome_page.dart` — WelcomePage
 
 ## pets
 - [ ] `pets/pet_settings_page.dart` — PetSettingsPage
