@@ -1964,21 +1964,6 @@ class L10nEn extends L10n {
   String get androidShellErrorNotConnected => 'The selected channel is not connected.';
 
   @override
-  String get androidShellRoot => 'Root (su)';
-
-  @override
-  String get androidShellRootHint => 'For a rooted phone (Magisk, KernelSU, …): commands run as uid 0. No Shizuku, no wireless debugging. The root manager asks once; allow it and the channel opens.';
-
-  @override
-  String get androidShellRootAvailable => 'su found';
-
-  @override
-  String get androidShellErrorRootMissing => 'No su binary. This phone may not be rooted, or the root manager keeps su off the standard paths — 自连 ADB still works.';
-
-  @override
-  String get androidShellErrorRootDenied => 'Root was not granted. Allow this app in the root manager and try again.';
-
-  @override
   String get androidShellErrorShizukuMissing => 'Install Shizuku first.';
 
   @override
@@ -2050,6 +2035,23 @@ class L10nEn extends L10n {
   @override
   String get androidShellErrorUnknown =>
       'The outcome could not be confirmed. Verify it first; never automatically retry a dispatched command.';
+
+  @override
+  String get androidShellRoot => 'Root (su)';
+
+  @override
+  String get androidShellRootHint =>
+      'For a rooted phone (Magisk, KernelSU, …): commands run as uid 0. No Shizuku, no wireless debugging. The root manager asks once; allow it and the channel opens.';
+
+  @override
+  String get androidShellRootAvailable => 'su found';
+
+  @override
+  String get androidShellErrorRootMissing =>
+      'No su binary. This phone may not be rooted, or the root manager keeps su off the standard paths — 自连 ADB still works.';
+
+  @override
+  String get androidShellErrorRootDenied => 'Root was not granted. Allow this app in the root manager and try again.';
 
   @override
   String get androidBackgroundProtectionTitle => 'Enhanced background protection';
@@ -17531,51 +17533,6 @@ class L10nEn extends L10n {
   String get pluginsSettingsReadOnly => 'This host’s settings are read-only';
 
   @override
-  String get pluginsInstallFromGithub => 'Install from a GitHub address';
-
-  @override
-  String get pluginsGithubTitle => 'Install a plugin from GitHub';
-
-  @override
-  String get pluginsGithubHint => 'Paste a repository address, e.g. https://github.com/OWNER/REPO, or point at a subdirectory /tree/main/plugins/foo. The app downloads it, finds the one directory with a dsh.bundle, and hands it to the same install queue.';
-
-  @override
-  String get pluginsGithubField => 'GitHub address';
-
-  @override
-  String get pluginsGithubProgress => 'Downloading and packing the plugin…';
-
-  @override
-  String get pluginsGithubDownloading => 'Downloading';
-
-  @override
-  String get pluginsGithubPacking => 'Packing';
-
-  @override
-  String get pluginsGithubInvalidUrl => 'That does not read as OWNER/REPO — check the address and try again.';
-
-  @override
-  String get pluginsGithubNotFound => 'Repository not found: private, mistyped, or deleted.';
-
-  @override
-  String get pluginsGithubNetwork => 'Download failed: network, proxy, or GitHub rate limit. Try again later.';
-
-  @override
-  String get pluginsGithubNoPlugin => 'No plugin in that repository: no package.json there has a dsh.bundle.';
-
-  @override
-  String get pluginsGithubTooLarge => 'That repository is larger than the import limit.';
-
-  @override
-  String get pluginsGithubReadFailed => 'Could not unpack it — probably not a standard tarball.';
-
-  @override
-  String pluginsGithubFound(String name, String version) => 'Found plugin {name} {version}'.replaceFirst('{name}', name).replaceFirst('{version}', version);
-
-  @override
-  String get pluginsGithubInstallAction => 'Download and install';
-
-  @override
   String get pluginsImportLocal => 'Import from local file';
 
   @override
@@ -18672,6 +18629,52 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsLoadRemoteLogs => 'Check the engine logs on this host.';
+
+  @override
+  String get pluginsInstallFromGithub => 'Install from a GitHub address';
+
+  @override
+  String get pluginsGithubTitle => 'Install a plugin from GitHub';
+
+  @override
+  String get pluginsGithubHint =>
+      'Paste a repository address, e.g. https://github.com/OWNER/REPO, or point at a subdirectory /tree/main/plugins/foo. The app downloads it, finds the one directory with a dsh.bundle, and hands it to the same install queue.';
+
+  @override
+  String get pluginsGithubField => 'GitHub address';
+
+  @override
+  String get pluginsGithubProgress => 'Downloading and packing the plugin…';
+
+  @override
+  String get pluginsGithubDownloading => 'Downloading';
+
+  @override
+  String get pluginsGithubPacking => 'Packing';
+
+  @override
+  String get pluginsGithubInvalidUrl => 'That does not read as OWNER/REPO — check the address and try again.';
+
+  @override
+  String get pluginsGithubNotFound => 'Repository not found: private, mistyped, or deleted.';
+
+  @override
+  String get pluginsGithubNetwork => 'Download failed: network, proxy, or GitHub rate limit. Try again later.';
+
+  @override
+  String get pluginsGithubNoPlugin => 'No plugin in that repository: no package.json there has a dsh.bundle.';
+
+  @override
+  String get pluginsGithubTooLarge => 'That repository is larger than the import limit.';
+
+  @override
+  String get pluginsGithubReadFailed => 'Could not unpack it — probably not a standard tarball.';
+
+  @override
+  String get pluginsGithubFound => 'Found plugin {name} {version}';
+
+  @override
+  String get pluginsGithubInstallAction => 'Download and install';
 
   @override
   String get plugslotsSurfaceComposerTools => 'Plus panel tools';
@@ -23419,15 +23422,16 @@ class L10nEn extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'I’ve kept you company in DSH Pro for $hours hours now~',
-      one: 'I’ve kept you company in DSH Pro for an hour now~',
-      zero: 'I’ve kept you company in DSH Pro for half an hour now~',
+      other: 'I’ve kept you company for $hours hours now~',
+      one: 'I’ve kept you company for an hour now~',
+      zero: 'Hi, I’m Anian~',
     );
     return '$_temp0';
   }
 
   @override
-  String get starPromptBody => 'This is dsh-pro, the phone build of DeepSeek Harness. Free, open source, no ads. If it made your day a little smoother, a Star on the repository is the best thanks.';
+  String get starPromptBody =>
+      'This is dsh-pro, the phone build of DeepSeek Harness. Free, open source, no ads. If it made your day a little smoother, a Star on the repository is the best thanks.';
 
   @override
   String get starPromptPlea => 'Pretty please~ It really matters!!';
@@ -23439,19 +23443,22 @@ class L10nEn extends L10n {
   String get starPromptPlea2 => 'Just one star from you~';
 
   @override
-  String get starPromptBody3 => 'dsh-pro is free with no ads — Stars are how more people see it. If it helped, would you tap one?';
+  String get starPromptBody3 =>
+      'dsh-pro is free with no ads — Stars are how more people see it. If it helped, would you tap one?';
 
   @override
   String get starPromptPlea3 => 'Waiting here with hopeful eyes~';
 
   @override
-  String get starPromptBody4 => 'If dsh-pro is something you open every day now, a Star is the best thank-you it could get.';
+  String get starPromptBody4 =>
+      'If dsh-pro is something you open every day now, a Star is the best thank-you it could get.';
 
   @override
   String get starPromptPlea4 => 'Pretty please, just one tap~';
 
   @override
-  String get starPromptBody5 => 'Last time I’ll ask. Star or not, I’ll keep you company. If you’d like, light a star on the repo.';
+  String get starPromptBody5 =>
+      'Last time I’ll ask. Star or not, I’ll keep you company. If you’d like, light a star on the repo.';
 
   @override
   String get starPromptPlea5 => 'Last time, pretty please!';
@@ -23472,7 +23479,8 @@ class L10nEn extends L10n {
   String get starMonthTitle => 'dsh-pro is on its way~';
 
   @override
-  String get starMonthBody => 'dsh-pro branched off DSH Pro with a rebuilt interface, and stays free and open. More Stars mean more people find it — tap one today?';
+  String get starMonthBody =>
+      'dsh-pro branched off DSH Pro with a rebuilt interface, and stays free and open. More Stars mean more people find it — tap one today?';
 
   @override
   String get starMonthPlea => 'One lit star is what keeps this branch swimming~';

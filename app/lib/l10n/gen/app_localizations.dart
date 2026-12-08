@@ -3437,7 +3437,7 @@ abstract class L10n {
   /// No description provided for @androidShellAuthorizeHint.
   ///
   /// In zh, this message translates to:
-  /// **'先安装并启动 Shizuku，再点此授权 dsh-Go；打开或刷新本页不会自动弹窗。'**
+  /// **'先安装并启动 Shizuku，再点此授权 dsh-pro；打开或刷新本页不会自动弹窗。'**
   String get androidShellAuthorizeHint;
 
   /// No description provided for @androidShellStatus.
@@ -3565,36 +3565,6 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'所选通道尚未连接。'**
   String get androidShellErrorNotConnected;
-
-  /// No description provided for @androidShellRoot.
-  ///
-  /// In en, this message translates to:
-  /// **'Root (su)'**
-  String get androidShellRoot;
-
-  /// No description provided for @androidShellRootHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For a rooted phone (Magisk, KernelSU, …): commands run as uid 0. No Shizuku, no wireless debugging. The root manager asks once; allow it and the channel opens.'**
-  String get androidShellRootHint;
-
-  /// No description provided for @androidShellRootAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'su found'**
-  String get androidShellRootAvailable;
-
-  /// No description provided for @androidShellErrorRootMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'No su binary. This phone may not be rooted, or the root manager keeps su off the standard paths — 自连 ADB still works.'**
-  String get androidShellErrorRootMissing;
-
-  /// No description provided for @androidShellErrorRootDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'Root was not granted. Allow this app in the root manager and try again.'**
-  String get androidShellErrorRootDenied;
 
   /// No description provided for @androidShellErrorShizukuMissing.
   ///
@@ -3727,6 +3697,36 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'未能确认操作结果。先核实结果；已派发的命令不要自动重试。'**
   String get androidShellErrorUnknown;
+
+  /// No description provided for @androidShellRoot.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root（su）'**
+  String get androidShellRoot;
+
+  /// No description provided for @androidShellRootHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'设备已 Root（Magisk / KernelSU 等）时走这条路：命令以 uid 0 执行，不需要 Shizuku，也不需要无线调试。首次连接会在 Root 管理器里弹授权，允许后即可用。'**
+  String get androidShellRootHint;
+
+  /// No description provided for @androidShellRootAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'已检测到 su'**
+  String get androidShellRootAvailable;
+
+  /// No description provided for @androidShellErrorRootMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到 su。这台设备可能未 Root，或者 Root 管理器没有把 su 放进标准路径；也可以改用「自连 ADB」。'**
+  String get androidShellErrorRootMissing;
+
+  /// No description provided for @androidShellErrorRootDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'Root 授权未通过。请在 Root 管理器里允许 '**
+  String get androidShellErrorRootDenied;
 
   /// No description provided for @androidBackgroundProtectionTitle.
   ///
@@ -10403,7 +10403,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryUnsupportedHint.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。'**
+  /// **'DSH Remote 中继暂不支持，或这台主机的 dsh-pro 桥接太旧。'**
   String get companionMemoryUnsupportedHint;
 
   /// No description provided for @companionMemoryLoadFailed.
@@ -23541,7 +23541,7 @@ abstract class L10n {
   /// No description provided for @localEnvChooseUseTitle.
   ///
   /// In zh, this message translates to:
-  /// **'想怎么用 dsh-Go？'**
+  /// **'想怎么用 dsh-pro？'**
   String get localEnvChooseUseTitle;
 
   /// No description provided for @localEnvTavernTitle.
@@ -30840,96 +30840,6 @@ abstract class L10n {
   /// **'这台主机的设置是只读的'**
   String get pluginsSettingsReadOnly;
 
-  /// No description provided for @pluginsInstallFromGithub.
-  ///
-  /// In en, this message translates to:
-  /// **'Install from a GitHub address'**
-  String get pluginsInstallFromGithub;
-
-  /// No description provided for @pluginsGithubTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Install a plugin from GitHub'**
-  String get pluginsGithubTitle;
-
-  /// No description provided for @pluginsGithubHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a repository address, e.g. https://github.com/OWNER/REPO, or point at a subdirectory /tree/main/plugins/foo. The app downloads it, finds the one directory with a dsh.bundle, and hands it to the same install queue.'**
-  String get pluginsGithubHint;
-
-  /// No description provided for @pluginsGithubField.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub address'**
-  String get pluginsGithubField;
-
-  /// No description provided for @pluginsGithubProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloading and packing the plugin…'**
-  String get pluginsGithubProgress;
-
-  /// No description provided for @pluginsGithubDownloading.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloading'**
-  String get pluginsGithubDownloading;
-
-  /// No description provided for @pluginsGithubPacking.
-  ///
-  /// In en, this message translates to:
-  /// **'Packing'**
-  String get pluginsGithubPacking;
-
-  /// No description provided for @pluginsGithubInvalidUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'That does not read as OWNER/REPO — check the address and try again.'**
-  String get pluginsGithubInvalidUrl;
-
-  /// No description provided for @pluginsGithubNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Repository not found: private, mistyped, or deleted.'**
-  String get pluginsGithubNotFound;
-
-  /// No description provided for @pluginsGithubNetwork.
-  ///
-  /// In en, this message translates to:
-  /// **'Download failed: network, proxy, or GitHub rate limit. Try again later.'**
-  String get pluginsGithubNetwork;
-
-  /// No description provided for @pluginsGithubNoPlugin.
-  ///
-  /// In en, this message translates to:
-  /// **'No plugin in that repository: no package.json there has a dsh.bundle.'**
-  String get pluginsGithubNoPlugin;
-
-  /// No description provided for @pluginsGithubTooLarge.
-  ///
-  /// In en, this message translates to:
-  /// **'That repository is larger than the import limit.'**
-  String get pluginsGithubTooLarge;
-
-  /// No description provided for @pluginsGithubReadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not unpack it — probably not a standard tarball.'**
-  String get pluginsGithubReadFailed;
-
-  /// No description provided for @pluginsGithubFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Found plugin {name} {version}'**
-  String pluginsGithubFound(String name, String version);
-
-  /// No description provided for @pluginsGithubInstallAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Download and install'**
-  String get pluginsGithubInstallAction;
-
   /// No description provided for @pluginsImportLocal.
   ///
   /// In zh, this message translates to:
@@ -32771,6 +32681,96 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'请在这台主机上查看引擎日志。'**
   String get pluginsLoadRemoteLogs;
+
+  /// No description provided for @pluginsInstallFromGithub.
+  ///
+  /// In zh, this message translates to:
+  /// **'从 GitHub 地址安装'**
+  String get pluginsInstallFromGithub;
+
+  /// No description provided for @pluginsGithubTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从 GitHub 安装插件'**
+  String get pluginsGithubTitle;
+
+  /// No description provided for @pluginsGithubHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'填仓库地址，例如 https://github.com/OWNER/REPO，也可以写到子目录 /tree/main/plugins/foo。App 会下载仓库、找到带 dsh.bundle 的那个插件目录，再交给同一个安装队列。'**
+  String get pluginsGithubHint;
+
+  /// No description provided for @pluginsGithubField.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub 地址'**
+  String get pluginsGithubField;
+
+  /// No description provided for @pluginsGithubProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载并整理插件包…'**
+  String get pluginsGithubProgress;
+
+  /// No description provided for @pluginsGithubDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载中'**
+  String get pluginsGithubDownloading;
+
+  /// No description provided for @pluginsGithubPacking.
+  ///
+  /// In zh, this message translates to:
+  /// **'整理包'**
+  String get pluginsGithubPacking;
+
+  /// No description provided for @pluginsGithubInvalidUrl.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个地址读不出 OWNER/REPO，检查一下再试。'**
+  String get pluginsGithubInvalidUrl;
+
+  /// No description provided for @pluginsGithubNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'仓库找不到：可能是私有仓库、地址写错，或者已被删除。'**
+  String get pluginsGithubNotFound;
+
+  /// No description provided for @pluginsGithubNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败：网络、代理或 GitHub 限流。稍后再试。'**
+  String get pluginsGithubNetwork;
+
+  /// No description provided for @pluginsGithubNoPlugin.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个仓库里没有插件：没有任何目录的 package.json 带 dsh.bundle。'**
+  String get pluginsGithubNoPlugin;
+
+  /// No description provided for @pluginsGithubTooLarge.
+  ///
+  /// In zh, this message translates to:
+  /// **'仓库太大，超过了导入上限。'**
+  String get pluginsGithubTooLarge;
+
+  /// No description provided for @pluginsGithubReadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'包解不开，可能不是标准的 tarball。'**
+  String get pluginsGithubReadFailed;
+
+  /// No description provided for @pluginsGithubFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'找到插件 {name} {version}'**
+  String get pluginsGithubFound;
+
+  /// No description provided for @pluginsGithubInstallAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载并安装'**
+  String get pluginsGithubInstallAction;
 
   /// No description provided for @plugslotsSurfaceComposerTools.
   ///
@@ -37929,7 +37929,7 @@ abstract class L10n {
   /// No description provided for @searchKwAbout.
   ///
   /// In zh, this message translates to:
-  /// **'关于,版本,更新,许可,dsh-go'**
+  /// **'关于,版本,更新,许可,dsh-pro'**
   String get searchKwAbout;
 
   /// No description provided for @searchKwPhoneConfirmEntry.
@@ -40851,13 +40851,13 @@ abstract class L10n {
   /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'{hours, plural, =0{本鱼已经在 DSH Pro 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Pro 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Pro 里陪你 {hours} 个小时啦⁠~}}'**
+  /// **'{hours, plural, =0{你好，我是阿念⁠~} =1{已经陪你一个小时啦⁠~} other{已经陪你 {hours} 个小时啦⁠~}}'**
   String starPromptTitle(int hours);
 
   /// No description provided for @starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'这是一个免费开源的项目，如果它让你的移动端体验更好了一点，拜托点个 Star 支持一下，这对本鱼是很大的鼓励！'**
+  /// **'这里是 dsh-pro，DeepSeek Harness 的手机版。完全免费、开源、无广告。如果它让你顺了一点，去仓库点颗 Star，就是对我最大的支持。'**
   String get starPromptBody;
 
   /// No description provided for @starPromptPlea.
@@ -40869,43 +40869,43 @@ abstract class L10n {
   /// The star prompt's second ask (2 hours of use, after 下次再说), in place of starPromptBody.
   ///
   /// In zh, this message translates to:
-  /// **'看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Pro，本鱼也会更有干劲！'**
+  /// **'用着还行吧？一颗 Star 不花你几秒，却能让更多人找到 dsh-pro。'**
   String get starPromptBody2;
 
   /// No description provided for @starPromptPlea2.
   ///
   /// In zh, this message translates to:
-  /// **'就差你这一颗星星啦~'**
+  /// **'就差你这一颗星啦~'**
   String get starPromptPlea2;
 
   /// The third ask (5 hours).
   ///
   /// In zh, this message translates to:
-  /// **'DSH Pro 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！'**
+  /// **'dsh-pro 不收费、也不塞广告，全靠 Star 让更多人看见。如果它帮到了你，就点一颗吧。'**
   String get starPromptBody3;
 
   /// No description provided for @starPromptPlea3.
   ///
   /// In zh, this message translates to:
-  /// **'本鱼眼巴巴地等着呢~'**
+  /// **'我在屏幕这头等着呢~'**
   String get starPromptPlea3;
 
   /// The fourth ask (10 hours).
   ///
   /// In zh, this message translates to:
-  /// **'这么久了，本鱼一直都在。如果 DSH Pro 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。'**
+  /// **'要是 dsh-pro 已经成了你每天都会打开的 App，那颗星就是最好的回礼。'**
   String get starPromptBody4;
 
   /// No description provided for @starPromptPlea4.
   ///
   /// In zh, this message translates to:
-  /// **'求求你啦，就点一下下~'**
+  /// **'就点一下下~'**
   String get starPromptPlea4;
 
   /// The fifth and last ask (20 hours): it says so.
   ///
   /// In zh, this message translates to:
-  /// **'这是本鱼最后一次问你啦。不管点不点，本鱼都会一直陪着你。要是愿意的话，点个 Star 让本鱼开心一下吧！'**
+  /// **'最后一次问你啦。点不点都陪着你，愿意的话，让仓库亮一颗星吧。'**
   String get starPromptBody5;
 
   /// No description provided for @starPromptPlea5.
@@ -40929,31 +40929,31 @@ abstract class L10n {
   /// No description provided for @starPromptLater.
   ///
   /// In zh, this message translates to:
-  /// **'下次再说'**
+  /// **'稍后再说'**
   String get starPromptLater;
 
   /// No description provided for @starSettingsTitle.
   ///
   /// In zh, this message translates to:
-  /// **'给 DSH Pro 点个 star'**
+  /// **'给 dsh-pro 点个 Star'**
   String get starSettingsTitle;
 
   /// The one-month anniversary ask's title (shown once to everyone, the public beta's first month). The word joiner keeps the ~ with the word before it.
   ///
   /// In zh, this message translates to:
-  /// **'DSH Pro 满月啦⁠~'**
+  /// **'dsh-pro 上路啦⁠~'**
   String get starMonthTitle;
 
   /// No description provided for @starMonthBody.
   ///
   /// In zh, this message translates to:
-  /// **'公测一个月，DSH Pro 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？'**
+  /// **'dsh-pro 从 DSH Pro 分支出来，重做了界面与交互，一路免费开源。Star 越多，越多人能发现它——今天点一颗支持一下？'**
   String get starMonthBody;
 
   /// No description provided for @starMonthPlea.
   ///
   /// In zh, this message translates to:
-  /// **'已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！'**
+  /// **'点亮一颗星，就是这条分支继续游下去的力气⁠~'**
   String get starMonthPlea;
 
   /// No description provided for @hubStartPage.

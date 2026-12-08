@@ -1875,21 +1875,6 @@ class L10nZh extends L10n {
   String get androidShellErrorNotConnected => '所选通道尚未连接。';
 
   @override
-  String get androidShellRoot => 'Root（su）';
-
-  @override
-  String get androidShellRootHint => '设备已 Root（Magisk / KernelSU 等）时走这条路：命令以 uid 0 执行，不需要 Shizuku，也不需要无线调试。首次连接会在 Root 管理器里弹授权，允许后即可用。';
-
-  @override
-  String get androidShellRootAvailable => '已检测到 su';
-
-  @override
-  String get androidShellErrorRootMissing => '没有找到 su。这台设备可能未 Root，或者 Root 管理器没有把 su 放进标准路径；也可以改用「自连 ADB」。';
-
-  @override
-  String get androidShellErrorRootDenied => 'Root 授权未通过。请在 Root 管理器里允许 ';
-
-  @override
   String get androidShellErrorShizukuMissing => '请先安装 Shizuku。';
 
   @override
@@ -1954,6 +1939,22 @@ class L10nZh extends L10n {
 
   @override
   String get androidShellErrorUnknown => '未能确认操作结果。先核实结果；已派发的命令不要自动重试。';
+
+  @override
+  String get androidShellRoot => 'Root（su）';
+
+  @override
+  String get androidShellRootHint =>
+      '设备已 Root（Magisk / KernelSU 等）时走这条路：命令以 uid 0 执行，不需要 Shizuku，也不需要无线调试。首次连接会在 Root 管理器里弹授权，允许后即可用。';
+
+  @override
+  String get androidShellRootAvailable => '已检测到 su';
+
+  @override
+  String get androidShellErrorRootMissing => '没有找到 su。这台设备可能未 Root，或者 Root 管理器没有把 su 放进标准路径；也可以改用「自连 ADB」。';
+
+  @override
+  String get androidShellErrorRootDenied => 'Root 授权未通过。请在 Root 管理器里允许 ';
 
   @override
   String get androidBackgroundProtectionTitle => '增强保活';
@@ -16662,51 +16663,6 @@ class L10nZh extends L10n {
   String get pluginsSettingsReadOnly => '这台主机的设置是只读的';
 
   @override
-  String get pluginsInstallFromGithub => '从 GitHub 地址安装';
-
-  @override
-  String get pluginsGithubTitle => '从 GitHub 安装插件';
-
-  @override
-  String get pluginsGithubHint => '填仓库地址，例如 https://github.com/OWNER/REPO，也可以写到子目录 /tree/main/plugins/foo。App 会下载仓库、找到带 dsh.bundle 的那个插件目录，再交给同一个安装队列。';
-
-  @override
-  String get pluginsGithubField => 'GitHub 地址';
-
-  @override
-  String get pluginsGithubProgress => '正在下载并整理插件包…';
-
-  @override
-  String get pluginsGithubDownloading => '下载中';
-
-  @override
-  String get pluginsGithubPacking => '整理包';
-
-  @override
-  String get pluginsGithubInvalidUrl => '这个地址读不出 OWNER/REPO，检查一下再试。';
-
-  @override
-  String get pluginsGithubNotFound => '仓库找不到：可能是私有仓库、地址写错，或者已被删除。';
-
-  @override
-  String get pluginsGithubNetwork => '下载失败：网络、代理或 GitHub 限流。稍后再试。';
-
-  @override
-  String get pluginsGithubNoPlugin => '这个仓库里没有插件：没有任何目录的 package.json 带 dsh.bundle。';
-
-  @override
-  String get pluginsGithubTooLarge => '仓库太大，超过了导入上限。';
-
-  @override
-  String get pluginsGithubReadFailed => '包解不开，可能不是标准的 tarball。';
-
-  @override
-  String pluginsGithubFound(String name, String version) => '找到插件 {name} {version}'.replaceFirst('{name}', name).replaceFirst('{version}', version);
-
-  @override
-  String get pluginsGithubInstallAction => '下载并安装';
-
-  @override
   String get pluginsImportLocal => '从本地导入';
 
   @override
@@ -17749,6 +17705,52 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsLoadRemoteLogs => '请在这台主机上查看引擎日志。';
+
+  @override
+  String get pluginsInstallFromGithub => '从 GitHub 地址安装';
+
+  @override
+  String get pluginsGithubTitle => '从 GitHub 安装插件';
+
+  @override
+  String get pluginsGithubHint =>
+      '填仓库地址，例如 https://github.com/OWNER/REPO，也可以写到子目录 /tree/main/plugins/foo。App 会下载仓库、找到带 dsh.bundle 的那个插件目录，再交给同一个安装队列。';
+
+  @override
+  String get pluginsGithubField => 'GitHub 地址';
+
+  @override
+  String get pluginsGithubProgress => '正在下载并整理插件包…';
+
+  @override
+  String get pluginsGithubDownloading => '下载中';
+
+  @override
+  String get pluginsGithubPacking => '整理包';
+
+  @override
+  String get pluginsGithubInvalidUrl => '这个地址读不出 OWNER/REPO，检查一下再试。';
+
+  @override
+  String get pluginsGithubNotFound => '仓库找不到：可能是私有仓库、地址写错，或者已被删除。';
+
+  @override
+  String get pluginsGithubNetwork => '下载失败：网络、代理或 GitHub 限流。稍后再试。';
+
+  @override
+  String get pluginsGithubNoPlugin => '这个仓库里没有插件：没有任何目录的 package.json 带 dsh.bundle。';
+
+  @override
+  String get pluginsGithubTooLarge => '仓库太大，超过了导入上限。';
+
+  @override
+  String get pluginsGithubReadFailed => '包解不开，可能不是标准的 tarball。';
+
+  @override
+  String get pluginsGithubFound => '找到插件 {name} {version}';
+
+  @override
+  String get pluginsGithubInstallAction => '下载并安装';
 
   @override
   String get plugslotsSurfaceComposerTools => '加号面板';
@@ -22213,9 +22215,9 @@ class L10nZh extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '本鱼已经在 DSH Pro 里陪你 $hours 个小时啦⁠~',
-      one: '本鱼已经在 DSH Pro 里陪你一个小时啦⁠~',
-      zero: '本鱼已经在 DSH Pro 里陪你半个小时啦⁠~',
+      other: '已经陪你 $hours 个小时啦⁠~',
+      one: '已经陪你一个小时啦⁠~',
+      zero: '你好，我是阿念⁠~',
     );
     return '$_temp0';
   }
